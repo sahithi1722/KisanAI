@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KisanAI — AI-powered crop intelligence for smarter farming decisions.">
+<title>KisanAI | Smart Farming. Better Future.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container navbar">
+    <a href="#home" class="brand">
+      <span class="brand-icon">🌿</span>
+      <span class="brand-text"><strong>KisanAI</strong><small>Smart Farming. Better Future.</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#features">About Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline nav-btn">Login</a>
+      <a href="register.html" class="btn btn-primary nav-btn">Get Started</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+  <img src="./farmer.jpg" alt="Farmer working in a rice field" class="hero-background-image">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span>✦</span> AI-POWERED CROP INTELLIGENCE</div>
+      <h1>Your Farm.<br>Your Camera.<br><em>Smarter Decisions.</em></h1>
+      <p class="hero-description">KisanAI uses computer vision and environmental data to help farmers understand crop health and make smarter decisions.</p>
+      <div class="hero-actions">
+        
+      </div>
+      <div class="trust-row"><div class="farmer-avatars"><span>👨🏽‍🌾</span><span>👩🏽‍🌾</span><span>👨🏾‍🌾</span><span>👩🏾‍🌾</span></div><span>Trusted by farmers across India</span></div>
+    </div>
+    <div class="hero-card-wrapper reveal reveal-delay">
+      <div class="weather-card">
+        <div class="weather-card-header">
+          <div><span class="card-eyebrow">YOUR FARM LOCATION</span><h2 id="locationName"></h2></div>
+          <span class="location-pin"></span>
+        </div>
+        <div class="location-controls">
+          <input type="text" id="locationInput" placeholder="Enter city or village..." autocomplete="off" aria-label="Search farm location">
+          <button type="button" id="searchLocationBtn">Search</button>
+          <button type="button" id="currentLocationBtn" class="location-button"> Use My Location</button>
+        </div>
+        <div id="locationResults" class="location-results"></div>
+        <div class="weather-main">
+          <div class="main-weather"><div id="weatherIcon" class="weather-icon">☁️</div><div id="temperature" class="temperature">--°C</div><p id="weatherDescription">Loading weather...</p></div>
+          <div class="weather-details">
+            <div class="weather-detail"><span>💧</span><div><small>Humidity</small><strong id="humidity">--%</strong></div></div>
+            <div class="weather-detail"><span>🌧️</span><div><small>Rain</small><strong id="rain">-- mm</strong></div></div>
+            <div class="weather-detail"><span>💨</span><div><small>Wind</small><strong id="wind">-- km/h</strong></div></div>
+          </div>
+        </div>
+        <div class="farm-status">
+          <div class="status-row"><span>💧 Water Stress</span><strong id="waterStress">Low</strong></div>
+          <div class="status-row"><span>🌿 Crop Health</span><strong id="cropHealth">76%</strong></div>
+          <div class="status-row"><span>🦠 Disease Risk</span><strong id="diseaseRisk">Low</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-heading centered reveal"><div class="eyebrow section-eyebrow"><span>✦</span> HOW IT WORKS</div><h2>From field data to <em>smarter decisions.</em></h2></div>
+    <div class="steps">
+      <article class="step-card reveal"><div class="step-icon">📷</div><div><span class="step-number">01</span><h3>Capture</h3><p>Take or upload a photo of your crop.</p></div></article><span class="step-arrow">→</span>
+      <article class="step-card reveal reveal-delay"><div class="step-icon">🧠</div><div><span class="step-number">02</span><h3>Analyze</h3><p>AI analyzes crop health instantly.</p></div></article><span class="step-arrow">→</span>
+      <article class="step-card reveal reveal-delay-2"><div class="step-icon">☁️</div><div><span class="step-number">03</span><h3>Understand</h3><p>We combine weather, soil and environmental data.</p></div></article><span class="step-arrow">→</span>
+      <article class="step-card reveal reveal-delay-3"><div class="step-icon">🌱</div><div><span class="step-number">04</span><h3>Act</h3><p>Get smart recommendations to improve your yield.</p></div></article>
+    </div>
+  </div>
+</section>
+<section class="section features-section" id="features">
+  <div class="container">
+    <div class="section-heading centered reveal"><div class="eyebrow section-eyebrow"><span>✦</span> BUILT FOR SMARTER CROP DECISIONS</div></div>
+    <div class="feature-grid">
+      <article class="feature-card reveal"><div class="feature-icon">🌿</div><div><h3>Crop Health<br>Analysis</h3><p>Understand the overall condition and performance of your crops.</p><a href="register.html" class="round-arrow">→</a></div></article>
+      <article class="feature-card feature-warm reveal reveal-delay"><div class="feature-icon">🦠</div><div><h3>Disease<br>Detection</h3><p>Identify early signs of disease and prevent major crop losses.</p><a href="register.html" class="round-arrow">→</a></div></article>
+      <article class="feature-card reveal reveal-delay-2"><div class="feature-icon">✦</div><div><h3>Smart<br>Recommendations</h3><p>Get actionable advice based on crop, weather and soil conditions.</p><a href="register.html" class="round-arrow">→</a></div></article>
+    </div>
+  </div>
+</section>
+<section class="cta-section"><div class="container"><div class="cta-card reveal"><div><div class="cta-label">KISANAI</div><h2>Know your crop.<br>Grow smarter.</h2><p>Turn crop images and field data into practical, easy-to-understand insights.</p></div><a href="register.html" class="btn btn-cream">Get Started Now <span>→</span></a></div></div></section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div class="footer-brand"><div class="brand"><span class="brand-icon">🌿</span><span class="brand-text"><strong>KisanAI</strong></span></div><p>Empowering farmers with AI and data to build a sustainable and better tomorrow.</p><div class="socials"><a href="#">f</a><a href="#">𝕏</a><a href="#">◎</a><a href="#">▶</a></div></div><div><h4>Quick Links</h4><a href="#home">Home</a><a href="#how-it-works">How It Works</a><a href="#features">About Us</a><a href="register.html">Get Started</a></div><div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Disclaimer</a></div><div><h4>Smart Farming</h4><p class="footer-text">AI-powered crop intelligence designed for farmers across India.</p></div></div><div class="container footer-bottom"><span>© 2026 KisanAI. All rights reserved.</span><span>Smart Farming. Better Future. 🌱</span></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
