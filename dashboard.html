@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanAI | Dashboard</title>
+
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-leaf">🌿</div>
+
+            <div>
+                <h2>KisanAI</h2>
+                <span>Smart Farming. Better Future.</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item active">
+                <span>⌂</span>
+                <label>Dashboard</label>
+            </a>
+
+            <a href="farm.html" class="nav-item">
+                <span>🌾</span>
+                <label>My Farm</label>
+            </a>
+
+            <a href="zones.html" class="nav-item">
+                <span>▦</span>
+                <label>Farm Zones</label>
+            </a>
+
+            <a href="scan.html" class="nav-item">
+                <span>📷</span>
+                <label>Scan Crop</label>
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>◷</span>
+                <label>History</label>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="language-box">
+                <span>🌐</span>
+                <div>
+                    <small>Language</small>
+                    <strong>English</strong>
+                </div>
+                <span>⌄</span>
+            </div>
+
+            <a href="#" class="logout-btn" id="logoutBtn">
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <span>🌿</span>
+                <strong>KisanAI</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    🔔
+                    <i></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        RK
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Raj Kumar</strong>
+                        <span>Farmer</span>
+                    </div>
+
+                    <span>⌄</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE -->
+        <section class="page-container">
+
+            <div class="welcome-row">
+
+                <div>
+                    <p class="page-eyebrow">GOOD MORNING, RAJ 🌱</p>
+
+                    <h1>
+                        Your farm,
+                        <span>at a glance.</span>
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Here's what KisanAI sees across your farm today.
+                    </p>
+                </div>
+
+                <a href="scan.html" class="primary-btn">
+                    📷 Scan Your Crop
+                    <span>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- FARM OVERVIEW -->
+            <div class="dashboard-grid">
+
+                <div class="health-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="card-label">OVERALL FARM HEALTH</span>
+                            <h2>86%</h2>
+                        </div>
+
+                        <div class="health-badge">
+                            ↗ 4.2%
+                        </div>
+
+                    </div>
+
+                    <div class="health-progress">
+                        <div style="width:86%"></div>
+                    </div>
+
+                    <div class="health-footer">
+                        <span>Compared with your last scan</span>
+                        <strong>Healthy</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="weather-mini-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="card-label">TODAY'S WEATHER</span>
+                            <h3>Bhubaneswar</h3>
+                        </div>
+
+                        <span class="weather-symbol">☁️</span>
+
+                    </div>
+
+                    <div class="weather-temperature">
+                        26<span>°C</span>
+                    </div>
+
+                    <div class="weather-description">
+                        Overcast
+                    </div>
+
+                    <div class="weather-mini-stats">
+
+                        <div>
+                            💧
+                            <span>Humidity</span>
+                            <strong>95%</strong>
+                        </div>
+
+                        <div>
+                            🌧️
+                            <span>Rain</span>
+                            <strong>0.0 mm</strong>
+                        </div>
+
+                        <div>
+                            💨
+                            <span>Wind</span>
+                            <strong>11 km/h</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="farm-summary-card">
+
+                    <div class="card-header">
+                        <span class="card-label">MY FARM</span>
+                        <a href="farm.html">View →</a>
+                    </div>
+
+                    <h3>Green Valley Farm</h3>
+
+                    <p>
+                        📍 Bhubaneswar, Odisha
+                    </p>
+
+                    <div class="farm-summary-stats">
+
+                        <div>
+                            <strong>5</strong>
+                            <span>Acres</span>
+                        </div>
+
+                        <div>
+                            <strong>3</strong>
+                            <span>Zones</span>
+                        </div>
+
+                        <div>
+                            <strong>1</strong>
+                            <span>Crop</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TWO COLUMN SECTION -->
+            <div class="content-grid">
+
+
+                <!-- DIGITAL TWIN -->
+                <div class="panel farm-twin-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="card-label">DIGITAL TWIN</span>
+                            <h2>Your Farm</h2>
+                        </div>
+
+                        <a href="zones.html" class="text-link">
+                            View zones →
+                        </a>
+
+                    </div>
+
+
+                    <div class="farm-map">
+
+                        <div class="farm-zone zone-a">
+                            <span>ZONE A</span>
+                            <strong>Healthy</strong>
+                            <small>91%</small>
+                        </div>
+
+                        <div class="farm-zone zone-b">
+                            <span>ZONE B</span>
+                            <strong>Attention</strong>
+                            <small>76%</small>
+                        </div>
+
+                        <div class="farm-zone zone-c">
+                            <span>ZONE C</span>
+                            <strong>Healthy</strong>
+                            <small>88%</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="zone-legend">
+
+                        <span>
+                            <i class="dot healthy"></i>
+                            Healthy
+                        </span>
+
+                        <span>
+                            <i class="dot attention"></i>
+                            Attention
+                        </span>
+
+                        <span>
+                            <i class="dot critical"></i>
+                            Critical
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI INSIGHT -->
+                <div class="panel insight-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="card-label">AI INSIGHT</span>
+                            <h2>Something to watch</h2>
+                        </div>
+
+                        <span class="insight-icon">✦</span>
+
+                    </div>
+
+
+                    <div class="insight-alert">
+
+                        <div class="alert-icon">
+                            !
+                        </div>
+
+                        <div>
+                            <strong>Possible water stress</strong>
+
+                            <p>
+                                Zone B shows signs of visible wilting.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="confidence-row">
+
+                        <span>AI confidence</span>
+
+                        <strong>91%</strong>
+
+                    </div>
+
+
+                    <div class="why-box">
+
+                        <strong>Why am I seeing this?</strong>
+
+                        <ul>
+                            <li>Leaf wilting detected</li>
+                            <li>Temperature is relatively high</li>
+                            <li>Recent rainfall is low</li>
+                        </ul>
+
+                    </div>
+
+
+                    <a href="zones.html" class="secondary-btn">
+                        Inspect Zone B →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+            <section class="section-block">
+
+                <div class="section-title-row">
+
+                    <div>
+                        <span class="card-label">QUICK ACTIONS</span>
+                        <h2>What would you like to do?</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <a href="scan.html" class="action-card">
+
+                        <div class="action-icon green">
+                            📷
+                        </div>
+
+                        <div>
+                            <h3>Scan a Crop</h3>
+                            <p>
+                                Use your phone camera to inspect crop health.
+                            </p>
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+
+                    <a href="zones.html" class="action-card">
+
+                        <div class="action-icon yellow">
+                            🗺️
+                        </div>
+
+                        <div>
+                            <h3>Explore Zones</h3>
+                            <p>
+                                See the health of each area of your farm.
+                            </p>
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+
+                    <a href="history.html" class="action-card">
+
+                        <div class="action-icon blue">
+                            📊
+                        </div>
+
+                        <div>
+                            <h3>View History</h3>
+                            <p>
+                                Understand how your farm is changing over time.
+                            </p>
+                        </div>
+
+                        <span>→</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

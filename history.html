@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanAI | History</title>
+
+    <link rel="stylesheet" href="app.css">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-leaf">🌿</div>
+
+            <div>
+                <h2>KisanAI</h2>
+                <span>Smart Farming. Better Future.</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                <label>Dashboard</label>
+            </a>
+
+            <a href="farm.html" class="nav-item">
+                <span>🌾</span>
+                <label>My Farm</label>
+            </a>
+
+            <a href="zones.html" class="nav-item">
+                <span>▦</span>
+                <label>Farm Zones</label>
+            </a>
+
+            <a href="scan.html" class="nav-item">
+                <span>📷</span>
+                <label>Scan Crop</label>
+            </a>
+
+            <a href="history.html" class="nav-item active">
+                <span>◷</span>
+                <label>History</label>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="language-box">
+                🌐
+                <div>
+                    <small>Language</small>
+                    <strong>English</strong>
+                </div>
+                ⌄
+            </div>
+
+            <a href="#" class="logout-btn" id="logoutBtn">
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                🌿
+                <strong>KisanAI</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    🔔
+                    <i></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        RK
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Raj Kumar</strong>
+                        <span>Farmer</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-container">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        FARM MEMORY
+                    </p>
+
+                    <h1>
+                        Your crop's <span>journey.</span>
+                    </h1>
+
+                    <p class="page-subtitle">
+                        KisanAI remembers previous scans so you can
+                        see how your farm changes over time.
+                    </p>
+
+                </div>
+
+                <a href="scan.html" class="primary-btn">
+                    📷 New Scan
+                    <span>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- HEALTH TREND -->
+            <div class="history-top-grid">
+
+
+                <div class="panel trend-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                CROP HEALTH TREND
+                            </span>
+
+                            <h2>
+                                Zone B · Paddy
+                            </h2>
+
+                        </div>
+
+                        <select class="small-select">
+                            <option>Last 7 scans</option>
+                            <option>Last 30 days</option>
+                            <option>This season</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="trend-chart">
+
+                        <div class="chart-y">
+
+                            <span>100%</span>
+                            <span>90%</span>
+                            <span>80%</span>
+                            <span>70%</span>
+                            <span>60%</span>
+
+                        </div>
+
+
+                        <div class="chart-area">
+
+                            <div class="chart-grid-lines">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </div>
+
+
+                            <svg
+                                class="health-line"
+                                viewBox="0 0 600 230"
+                                preserveAspectRatio="none"
+                            >
+
+                                <defs>
+
+                                    <linearGradient
+                                        id="chartFill"
+                                        x1="0"
+                                        y1="0"
+                                        x2="0"
+                                        y2="1"
+                                    >
+
+                                        <stop
+                                            offset="0%"
+                                            stop-opacity=".22"
+                                        />
+
+                                        <stop
+                                            offset="100%"
+                                            stop-opacity="0"
+                                        />
+
+                                    </linearGradient>
+
+                                </defs>
+
+
+                                <path
+                                    class="chart-area-fill"
+                                    d="M0,55
+                                    C80,65 100,70 150,90
+                                    C200,100 240,95 300,125
+                                    C360,140 400,130 450,160
+                                    C500,170 550,175 600,190
+                                    L600,230
+                                    L0,230 Z"
+                                />
+
+                                <path
+                                    class="chart-line-path"
+                                    d="M0,55
+                                    C80,65 100,70 150,90
+                                    C200,100 240,95 300,125
+                                    C360,140 400,130 450,160
+                                    C500,170 550,175 600,190"
+                                />
+
+                            </svg>
+
+
+                            <div class="chart-points">
+
+                                <span style="left:0%; top:22%"></span>
+                                <span style="left:25%; top:39%"></span>
+                                <span style="left:50%; top:55%"></span>
+                                <span style="left:75%; top:70%"></span>
+                                <span style="left:100%; top:83%"></span>
+
+                            </div>
+
+                            <div class="chart-x">
+
+                                <span>Day 1</span>
+                                <span>Day 3</span>
+                                <span>Day 5</span>
+                                <span>Day 7</span>
+                                <span>Today</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TREND SUMMARY -->
+                <div class="panel trend-summary">
+
+                    <span class="card-label">
+                        TREND SUMMARY
+                    </span>
+
+                    <div class="trend-big-number">
+                        76%
+                    </div>
+
+                    <p>
+                        Current crop health
+                    </p>
+
+
+                    <div class="trend-warning">
+
+                        <span>↘</span>
+
+                        <div>
+                            <strong>Health is declining</strong>
+                            <small>
+                                Down 15% since first scan
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="trend-action">
+
+                        <strong>What should I do?</strong>
+
+                        <p>
+                            Inspect Zone B and check irrigation
+                            requirements before the next scan.
+                        </p>
+
+                        <a href="scan.html">
+                            Rescan Zone B →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORY TABLE -->
+            <section class="section-block">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="card-label">
+                            SCAN HISTORY
+                        </span>
+
+                        <h2>
+                            Recent observations
+                        </h2>
+
+                    </div>
+
+                    <select class="filter-select">
+
+                        <option>All zones</option>
+                        <option>Zone A</option>
+                        <option>Zone B</option>
+                        <option>Zone C</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="history-table panel">
+
+                    <div class="history-row history-header">
+
+                        <span>Date & Time</span>
+                        <span>Zone</span>
+                        <span>Observation</span>
+                        <span>Health</span>
+                        <span>Status</span>
+                        <span></span>
+
+                    </div>
+
+
+                    <div class="history-row">
+
+                        <span>
+                            Today
+                            <small>10:42 AM</small>
+                        </span>
+
+                        <strong>Zone B</strong>
+
+                        <span>
+                            Possible water stress
+                        </span>
+
+                        <strong>76%</strong>
+
+                        <span class="status-pill attention-pill">
+                            Attention
+                        </span>
+
+                        <a href="zones.html">
+                            →
+                        </a>
+
+                    </div>
+
+
+                    <div class="history-row">
+
+                        <span>
+                            Aug 18
+                            <small>04:15 PM</small>
+                        </span>
+
+                        <strong>Zone B</strong>
+
+                        <span>
+                            Visible wilting
+                        </span>
+
+                        <strong>82%</strong>
+
+                        <span class="status-pill attention-pill">
+                            Attention
+                        </span>
+
+                        <a href="zones.html">
+                            →
+                        </a>
+
+                    </div>
+
+
+                    <div class="history-row">
+
+                        <span>
+                            Aug 16
+                            <small>09:20 AM</small>
+                        </span>
+
+                        <strong>Zone A</strong>
+
+                        <span>
+                            Healthy growth
+                        </span>
+
+                        <strong>91%</strong>
+
+                        <span class="status-pill healthy-pill">
+                            Healthy
+                        </span>
+
+                        <a href="zones.html">
+                            →
+                        </a>
+
+                    </div>
+
+
+                    <div class="history-row">
+
+                        <span>
+                            Aug 14
+                            <small>06:30 PM</small>
+                        </span>
+
+                        <strong>Zone C</strong>
+
+                        <span>
+                            Healthy growth
+                        </span>
+
+                        <strong>88%</strong>
+
+                        <span class="status-pill healthy-pill">
+                            Healthy
+                        </span>
+
+                        <a href="zones.html">
+                            →
+                        </a>
+
+                    </div>
+
+
+                    <div class="history-row">
+
+                        <span>
+                            Aug 12
+                            <small>08:10 AM</small>
+                        </span>
+
+                        <strong>Zone B</strong>
+
+                        <span>
+                            Early yellowing
+                        </span>
+
+                        <strong>87%</strong>
+
+                        <span class="status-pill attention-pill">
+                            Attention
+                        </span>
+
+                        <a href="zones.html">
+                            →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MEMORY MESSAGE -->
+            <div class="memory-banner">
+
+                <div class="memory-icon">
+                    🧠
+                </div>
+
+                <div>
+
+                    <strong>
+                        Your farm is building a memory.
+                    </strong>
+
+                    <p>
+                        Every scan helps KisanAI understand changes
+                        across your field over time.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

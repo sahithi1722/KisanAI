@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanAI | My Farm</title>
+
+    <link rel="stylesheet" href="app.css">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-leaf">🌿</div>
+
+            <div>
+                <h2>KisanAI</h2>
+                <span>Smart Farming. Better Future.</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                <label>Dashboard</label>
+            </a>
+
+            <a href="farm.html" class="nav-item active">
+                <span>🌾</span>
+                <label>My Farm</label>
+            </a>
+
+            <a href="zones.html" class="nav-item">
+                <span>▦</span>
+                <label>Farm Zones</label>
+            </a>
+
+            <a href="scan.html" class="nav-item">
+                <span>📷</span>
+                <label>Scan Crop</label>
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>◷</span>
+                <label>History</label>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="language-box">
+                🌐
+                <div>
+                    <small>Language</small>
+                    <strong>English</strong>
+                </div>
+                ⌄
+            </div>
+
+            <a href="#" class="logout-btn" id="logoutBtn">
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                🌿
+                <strong>KisanAI</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    🔔
+                    <i></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        RK
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Raj Kumar</strong>
+                        <span>Farmer</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-container">
+
+            <div class="page-heading farm-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        YOUR DIGITAL FARM
+                    </p>
+
+                    <h1>
+                        My <span>Farm.</span>
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Your farm becomes smarter as KisanAI learns
+                        from every scan and every season.
+                    </p>
+
+                </div>
+
+                <button class="secondary-btn">
+                    ✎ Edit Farm
+                </button>
+
+            </div>
+
+
+            <!-- FARM PROFILE -->
+            <div class="farm-profile-grid">
+
+
+                <div class="panel farm-profile-card">
+
+                    <div class="farm-profile-top">
+
+                        <div class="farm-avatar">
+                            🌾
+                        </div>
+
+                        <div>
+
+                            <span class="card-label">
+                                FARM PROFILE
+                            </span>
+
+                            <h2>Green Valley Farm</h2>
+
+                            <p>
+                                📍 Bhubaneswar, Odisha
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="farm-details-grid">
+
+                        <div>
+                            <span>Farm Area</span>
+                            <strong>5 Acres</strong>
+                        </div>
+
+                        <div>
+                            <span>Primary Crop</span>
+                            <strong>Paddy</strong>
+                        </div>
+
+                        <div>
+                            <span>Water Source</span>
+                            <strong>Canal</strong>
+                        </div>
+
+                        <div>
+                            <span>Current Season</span>
+                            <strong>Kharif</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel suitability-card">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="card-label">
+                                CROP SUITABILITY
+                            </span>
+
+                            <h2>
+                                What grows well here?
+                            </h2>
+                        </div>
+
+                        <span>🌱</span>
+
+                    </div>
+
+
+                    <div class="crop-ranking">
+
+                        <div class="crop-rank">
+
+                            <div class="rank-number">1</div>
+
+                            <div class="crop-name">
+                                <strong>Paddy</strong>
+                                <span>Best match</span>
+                            </div>
+
+                            <div class="suitability">
+                                91%
+                            </div>
+
+                        </div>
+
+
+                        <div class="crop-rank">
+
+                            <div class="rank-number">2</div>
+
+                            <div class="crop-name">
+                                <strong>Maize</strong>
+                                <span>Good match</span>
+                            </div>
+
+                            <div class="suitability">
+                                78%
+                            </div>
+
+                        </div>
+
+
+                        <div class="crop-rank">
+
+                            <div class="rank-number">3</div>
+
+                            <div class="crop-name">
+                                <strong>Groundnut</strong>
+                                <span>Moderate match</span>
+                            </div>
+
+                            <div class="suitability">
+                                71%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <p class="suitability-note">
+                        Paddy ranks higher because the current location,
+                        season and available water are more suitable.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DIGITAL TWIN -->
+            <section class="section-block">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="card-label">
+                            DIGITAL TWIN
+                        </span>
+
+                        <h2>
+                            Your field, divided into intelligence zones.
+                        </h2>
+
+                    </div>
+
+                    <a href="zones.html" class="text-link">
+                        Manage zones →
+                    </a>
+
+                </div>
+
+
+                <div class="large-farm-map">
+
+                    <div class="field-title">
+                        🌾 MY FARM — 5 ACRES
+                    </div>
+
+
+                    <div class="field-grid">
+
+                        <div class="large-zone healthy-zone">
+                            <span>ZONE A</span>
+                            <strong>Healthy</strong>
+                            <small>91%</small>
+                        </div>
+
+                        <div class="large-zone attention-zone">
+                            <span>ZONE B</span>
+                            <strong>Attention</strong>
+                            <small>76%</small>
+                        </div>
+
+                        <div class="large-zone healthy-zone zone-wide">
+                            <span>ZONE C</span>
+                            <strong>Healthy</strong>
+                            <small>88%</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FARM INTELLIGENCE -->
+            <div class="farm-intelligence">
+
+                <div class="intelligence-card">
+
+                    <span>📍</span>
+
+                    <div>
+                        <strong>Location intelligence</strong>
+                        <p>
+                            GPS helps connect your farm with local conditions.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="intelligence-card">
+
+                    <span>🌦️</span>
+
+                    <div>
+                        <strong>Weather intelligence</strong>
+                        <p>
+                            Weather data is combined with visible crop signals.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="intelligence-card">
+
+                    <span>📊</span>
+
+                    <div>
+                        <strong>Farm memory</strong>
+                        <p>
+                            Every scan contributes to your crop health history.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

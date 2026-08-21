@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanAI | Farm Zones</title>
+
+    <link rel="stylesheet" href="app.css">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-leaf">🌿</div>
+
+            <div>
+                <h2>KisanAI</h2>
+                <span>Smart Farming. Better Future.</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                <label>Dashboard</label>
+            </a>
+
+            <a href="farm.html" class="nav-item">
+                <span>🌾</span>
+                <label>My Farm</label>
+            </a>
+
+            <a href="zones.html" class="nav-item active">
+                <span>▦</span>
+                <label>Farm Zones</label>
+            </a>
+
+            <a href="scan.html" class="nav-item">
+                <span>📷</span>
+                <label>Scan Crop</label>
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>◷</span>
+                <label>History</label>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="language-box">
+                🌐
+                <div>
+                    <small>Language</small>
+                    <strong>English</strong>
+                </div>
+                ⌄
+            </div>
+
+            <a href="#" class="logout-btn" id="logoutBtn">
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                🌿
+                <strong>KisanAI</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    🔔
+                    <i></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        RK
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Raj Kumar</strong>
+                        <span>Farmer</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-container">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        FIELD INTELLIGENCE
+                    </p>
+
+                    <h1>
+                        Your farm's <span>zones.</span>
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Every scan belongs to a specific area of your farm.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="zones-layout">
+
+
+                <!-- FARM MAP -->
+                <div class="panel zone-map-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="card-label">
+                                DIGITAL TWIN
+                            </span>
+
+                            <h2>
+                                Green Valley Farm
+                            </h2>
+                        </div>
+
+                        <span class="farm-area">
+                            5 Acres
+                        </span>
+
+                    </div>
+
+
+                    <div class="zones-map">
+
+                        <div class="map-zone map-zone-a">
+
+                            <span>ZONE A</span>
+                            <strong>91%</strong>
+                            <small>Healthy</small>
+
+                        </div>
+
+
+                        <div
+                            class="map-zone map-zone-b selected"
+                            data-zone="Zone B"
+                        >
+
+                            <span>ZONE B</span>
+                            <strong>76%</strong>
+                            <small>Attention</small>
+
+                        </div>
+
+
+                        <div class="map-zone map-zone-c">
+
+                            <span>ZONE C</span>
+                            <strong>88%</strong>
+                            <small>Healthy</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="zone-map-footer">
+
+                        <span>
+                            <i class="dot healthy"></i>
+                            Healthy
+                        </span>
+
+                        <span>
+                            <i class="dot attention"></i>
+                            Attention
+                        </span>
+
+                        <span>
+                            <i class="dot critical"></i>
+                            Critical
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ZONE DETAILS -->
+                <div class="panel zone-details-panel">
+
+                    <span class="card-label">
+                        SELECTED ZONE
+                    </span>
+
+                    <div class="zone-title-row">
+
+                        <div>
+
+                            <h2>Zone B</h2>
+
+                            <p>
+                                Paddy · 1.8 acres
+                            </p>
+
+                        </div>
+
+                        <span class="status-pill attention-pill">
+                            Attention
+                        </span>
+
+                    </div>
+
+
+                    <div class="zone-health">
+
+                        <div>
+
+                            <span>Crop health</span>
+
+                            <strong>76%</strong>
+
+                        </div>
+
+                        <div class="mini-progress">
+                            <div style="width:76%"></div>
+                        </div>
+
+                        <small>
+                            ↓ 8% since previous scan
+                        </small>
+
+                    </div>
+
+
+                    <div class="zone-info-list">
+
+                        <div>
+                            <span>Last scanned</span>
+                            <strong>Today, 10:42 AM</strong>
+                        </div>
+
+                        <div>
+                            <span>Possible concern</span>
+                            <strong>Water stress</strong>
+                        </div>
+
+                        <div>
+                            <span>AI confidence</span>
+                            <strong>91%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="zone-insight">
+
+                        <div class="alert-icon">
+                            !
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Increasing visual stress
+                            </strong>
+
+                            <p>
+                                Previous scans show that crop health
+                                has been gradually declining.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="scan.html" class="primary-btn full-btn">
+                        📷 Scan Zone B
+                        <span>→</span>
+                    </a>
+
+                    <a href="history.html" class="secondary-btn full-btn">
+                        View Zone History
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ALL ZONES -->
+            <section class="section-block">
+
+                <div class="section-title-row">
+
+                    <div>
+
+                        <span class="card-label">
+                            ZONE OVERVIEW
+                        </span>
+
+                        <h2>
+                            How each area is doing
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="zone-cards">
+
+
+                    <div class="zone-card healthy-card">
+
+                        <div class="zone-card-top">
+
+                            <div class="zone-number">
+                                A
+                            </div>
+
+                            <span class="status-pill healthy-pill">
+                                Healthy
+                            </span>
+
+                        </div>
+
+                        <h3>Zone A</h3>
+
+                        <p>
+                            Paddy · 1.5 acres
+                        </p>
+
+                        <div class="zone-card-health">
+                            <strong>91%</strong>
+                            <span>health</span>
+                        </div>
+
+                        <div class="mini-progress">
+                            <div style="width:91%"></div>
+                        </div>
+
+                        <a href="scan.html">
+                            Scan zone →
+                        </a>
+
+                    </div>
+
+
+                    <div class="zone-card attention-card">
+
+                        <div class="zone-card-top">
+
+                            <div class="zone-number">
+                                B
+                            </div>
+
+                            <span class="status-pill attention-pill">
+                                Attention
+                            </span>
+
+                        </div>
+
+                        <h3>Zone B</h3>
+
+                        <p>
+                            Paddy · 1.8 acres
+                        </p>
+
+                        <div class="zone-card-health">
+                            <strong>76%</strong>
+                            <span>health</span>
+                        </div>
+
+                        <div class="mini-progress">
+                            <div style="width:76%"></div>
+                        </div>
+
+                        <a href="scan.html">
+                            Inspect zone →
+                        </a>
+
+                    </div>
+
+
+                    <div class="zone-card healthy-card">
+
+                        <div class="zone-card-top">
+
+                            <div class="zone-number">
+                                C
+                            </div>
+
+                            <span class="status-pill healthy-pill">
+                                Healthy
+                            </span>
+
+                        </div>
+
+                        <h3>Zone C</h3>
+
+                        <p>
+                            Paddy · 1.7 acres
+                        </p>
+
+                        <div class="zone-card-health">
+                            <strong>88%</strong>
+                            <span>health</span>
+                        </div>
+
+                        <div class="mini-progress">
+                            <div style="width:88%"></div>
+                        </div>
+
+                        <a href="scan.html">
+                            Scan zone →
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

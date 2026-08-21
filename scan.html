@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanAI | Scan Crop</title>
+
+    <link rel="stylesheet" href="app.css">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-leaf">🌿</div>
+
+            <div>
+                <h2>KisanAI</h2>
+                <span>Smart Farming. Better Future.</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                <label>Dashboard</label>
+            </a>
+
+            <a href="farm.html" class="nav-item">
+                <span>🌾</span>
+                <label>My Farm</label>
+            </a>
+
+            <a href="zones.html" class="nav-item">
+                <span>▦</span>
+                <label>Farm Zones</label>
+            </a>
+
+            <a href="scan.html" class="nav-item active">
+                <span>📷</span>
+                <label>Scan Crop</label>
+            </a>
+
+            <a href="history.html" class="nav-item">
+                <span>◷</span>
+                <label>History</label>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="language-box">
+                <span>🌐</span>
+
+                <div>
+                    <small>Language</small>
+                    <strong>English</strong>
+                </div>
+
+                <span>⌄</span>
+            </div>
+
+            <a href="#" class="logout-btn" id="logoutBtn">
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <span>🌿</span>
+                <strong>KisanAI</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+                    🔔
+                    <i></i>
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        RK
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Raj Kumar</strong>
+                        <span>Farmer</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-container scan-page">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        COMPUTER VISION
+                    </p>
+
+                    <h1>
+                        Scan your <span>crop.</span>
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Use your smartphone camera to capture a clear image
+                        of your crop or leaf.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="scan-layout">
+
+
+                <!-- CAMERA -->
+                <div class="camera-panel panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="card-label">CROP CAMERA</span>
+                            <h2>Capture an image</h2>
+                        </div>
+
+                        <span class="camera-status">
+                            ● Ready
+                        </span>
+
+                    </div>
+
+
+                    <div class="camera-area" id="cameraArea">
+
+                        <div class="camera-corners"></div>
+
+                        <div class="camera-placeholder" id="cameraPlaceholder">
+
+                            <div class="camera-large-icon">
+                                📷
+                            </div>
+
+                            <h3>Place the crop inside the frame</h3>
+
+                            <p>
+                                Make sure the leaf is clearly visible
+                                and well lit.
+                            </p>
+
+                        </div>
+
+                        <img
+                            id="previewImage"
+                            class="preview-image"
+                            alt="Crop preview"
+                        >
+
+                    </div>
+
+
+                    <div class="camera-tips">
+
+                        <span>💡 Good lighting</span>
+                        <span>🌿 Clear leaf</span>
+                        <span>📱 Hold steady</span>
+
+                    </div>
+
+
+                    <div class="scan-controls">
+
+                        <label class="upload-btn">
+
+                            📷
+                            Open Camera / Upload
+
+                            <input
+                                type="file"
+                                id="cropImageInput"
+                                accept="image/*"
+                                capture="environment"
+                                hidden
+                            >
+
+                        </label>
+
+                        <button
+                            class="primary-btn"
+                            id="analyzeBtn"
+                            disabled
+                        >
+                            Analyze Crop →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SCAN DETAILS -->
+                <div class="scan-side">
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="card-label">SCAN LOCATION</span>
+                                <h2>Where are you scanning?</h2>
+                            </div>
+
+                        </div>
+
+
+                        <label class="form-label">
+                            Select zone
+                        </label>
+
+                        <select class="form-input" id="scanZone">
+
+                            <option value="Zone A">
+                                Zone A — Healthy
+                            </option>
+
+                            <option value="Zone B">
+                                Zone B — Attention
+                            </option>
+
+                            <option value="Zone C">
+                                Zone C — Healthy
+                            </option>
+
+                        </select>
+
+
+                        <div class="location-current">
+
+                            <span>📍</span>
+
+                            <div>
+                                <small>Current location</small>
+                                <strong>Bhubaneswar, Odisha</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel scan-info-card">
+
+                        <span class="card-label">
+                            BEFORE YOU SCAN
+                        </span>
+
+                        <h2>
+                            Help AI see clearly.
+                        </h2>
+
+                        <div class="scan-check">
+
+                            <span>✓</span>
+                            <p>
+                                Capture one leaf or a small crop area.
+                            </p>
+
+                        </div>
+
+                        <div class="scan-check">
+
+                            <span>✓</span>
+                            <p>
+                                Avoid very dark or blurry images.
+                            </p>
+
+                        </div>
+
+                        <div class="scan-check">
+
+                            <span>✓</span>
+                            <p>
+                                Natural daylight works best.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <section
+                class="analysis-result panel"
+                id="analysisResult"
+            >
+
+                <div class="analysis-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            AI ANALYSIS
+                        </span>
+
+                        <h2>
+                            Possible water stress
+                        </h2>
+
+                    </div>
+
+                    <div class="confidence-circle">
+                        <strong>91%</strong>
+                        <span>confidence</span>
+                    </div>
+
+                </div>
+
+
+                <div class="analysis-grid">
+
+
+                    <div class="analysis-explanation">
+
+                        <h3>
+                            Why am I seeing this?
+                        </h3>
+
+                        <div class="reason-list">
+
+                            <div>
+                                <span>✓</span>
+                                Leaf wilting detected
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Yellowing pattern observed
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Temperature is relatively high
+                            </div>
+
+                            <div>
+                                <span>✓</span>
+                                Recent rainfall is low
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="recommendation-card">
+
+                        <span class="recommendation-label">
+                            RECOMMENDED ACTION
+                        </span>
+
+                        <h3>
+                            Inspect Zone B and check irrigation requirements.
+                        </h3>
+
+                        <a href="zones.html" class="secondary-btn">
+                            Inspect Zone →
+                        </a>
+
+                    </div>
+
+
+                    <div class="cost-card">
+
+                        <span class="recommendation-label">
+                            COST-BENEFIT ESTIMATE
+                        </span>
+
+                        <div class="cost-row">
+                            <span>Estimated action cost</span>
+                            <strong>₹300</strong>
+                        </div>
+
+                        <div class="cost-row">
+                            <span>Potential crop value protected</span>
+                            <strong>₹1,200+</strong>
+                        </div>
+
+                        <div class="benefit">
+                            <strong>4×</strong>
+                            <span>estimated potential benefit</span>
+                        </div>
+
+                        <small>
+                            Estimate based on assumptions, not guaranteed profit.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="camera-disclaimer">
+
+                <span>ⓘ</span>
+
+                KisanAI's camera analysis focuses on
+                <strong>visible crop conditions</strong>.
+                It does not directly measure soil moisture,
+                NPK or pH.
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
