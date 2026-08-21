@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KisanAI | Soil & Crop Guide</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+    --green:#4d6244;
+    --green-dark:#263526;
+    --green-light:#7d8f73;
+
+    --cream:#f7f4eb;
+    --cream-light:#fbfaf6;
+
+    --text:#293127;
+    --muted:#67675f;
+
+    --white:#fffdf8;
+    --border:#dddccf;
+
+    --soft-green:#e8ede3;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    min-height:100vh;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+    height:78px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 7%;
+
+    background:rgba(251,250,246,.96);
+
+    border-bottom:1px solid var(--border);
+
+    position:sticky;
+    top:0;
+
+    z-index:100;
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+
+    font-size:27px;
+
+    font-weight:600;
+
+    color:var(--green-dark);
+}
+
+.logo span{
+    color:var(--green);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+
+    gap:32px;
+
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+
+    color:var(--text);
+
+    font-size:14px;
+
+    font-weight:500;
+
+    transition:.2s;
+}
+
+.nav-links a:hover{
+    color:var(--green);
+}
+
+
+/* =========================================================
+   HERO — SAME STYLE AS EXPLORE CROPS
+========================================================= */
+
+.hero{
+    min-height:410px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:65px 7% 55px;
+
+    background:
+        radial-gradient(
+            circle at 15% 30%,
+            rgba(125,143,115,.12),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(77,98,68,.09),
+            transparent 25%
+        ),
+        var(--cream-light);
+}
+
+.hero-inner{
+    width:100%;
+    max-width:900px;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:12px 24px;
+
+    border-radius:30px;
+
+    background:#e8efe4;
+
+    color:var(--green);
+
+    letter-spacing:2px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:28px;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+
+    font-size:58px;
+
+    line-height:1.05;
+
+    color:var(--green-dark);
+
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--green);
+}
+
+.hero p{
+    max-width:760px;
+
+    margin:auto;
+
+    color:var(--muted);
+
+    font-size:16px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
+   SEARCH — SAME IDEA AS EXPLORE CROPS
+========================================================= */
+
+.search-area{
+    width:100%;
+
+    max-width:880px;
+
+    margin:38px auto 0;
+
+    position:relative;
+}
+
+.search-box{
+    width:100%;
+
+    min-height:72px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:8px 9px 8px 25px;
+
+    background:var(--white);
+
+    border:1px solid #d9dfd3;
+
+    border-radius:20px;
+
+    box-shadow:0 8px 25px rgba(38,53,38,.06);
+}
+
+.search-icon{
+    font-size:25px;
+
+    flex-shrink:0;
+}
+
+.search-box input{
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:var(--text);
+
+    font-family:"DM Sans",sans-serif;
+
+    font-size:16px;
+
+    min-width:0;
+}
+
+.search-box input::placeholder{
+    color:#777b75;
+}
+
+.search-btn{
+    min-width:118px;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#2f633c;
+
+    color:white;
+
+    font-family:"DM Sans",sans-serif;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.search-btn:hover{
+    background:var(--green-dark);
+
+    transform:translateY(-1px);
+}
+
+
+/* =========================================================
+   SEARCH RESULTS
+========================================================= */
+
+.search-results{
+    position:absolute;
+
+    top:78px;
+
+    left:0;
+
+    right:0;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    box-shadow:0 15px 35px rgba(38,53,38,.12);
+
+    overflow:hidden;
+
+    z-index:50;
+
+    display:none;
+
+    text-align:left;
+}
+
+.search-result{
+    padding:15px 20px;
+
+    cursor:pointer;
+
+    border-bottom:1px solid #eeeeE7;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    transition:.15s;
+}
+
+.search-result:last-child{
+    border-bottom:none;
+}
+
+.search-result:hover{
+    background:var(--soft-green);
+}
+
+.result-icon{
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    background:#e8ede3;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:20px;
+}
+
+.result-name{
+    font-weight:700;
+
+    color:var(--green-dark);
+
+    font-size:14px;
+}
+
+.result-text{
+    color:var(--muted);
+
+    font-size:11px;
+
+    margin-top:3px;
+}
+
+.no-results{
+    padding:18px 20px;
+
+    color:var(--muted);
+
+    font-size:13px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+    width:88%;
+
+    max-width:1250px;
+
+    margin:0 auto;
+
+    padding-bottom:80px;
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-area{
+    margin-top:35px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:25px;
+}
+
+.progress-text{
+    color:var(--muted);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+}
+
+.progress-track{
+    flex:1;
+
+    height:5px;
+
+    background:#deded4;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+
+    width:8.33%;
+
+    background:var(--green);
+
+    border-radius:20px;
+
+    transition:width .35s ease;
+}
+
+
+/* =========================================================
+   SOIL CARD
+========================================================= */
+
+.soil-section{
+    margin-top:25px;
+
+    background:var(--white);
+
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 45px rgba(38,53,38,.07);
+}
+
+
+/* =========================================================
+   SOIL HEADER
+========================================================= */
+
+.soil-header{
+    background:var(--green);
+
+    color:white;
+
+    padding:42px 45px;
+
+    display:grid;
+
+    grid-template-columns:1fr auto;
+
+    gap:30px;
+
+    align-items:center;
+}
+
+.soil-number{
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+    color:rgba(255,255,255,.65);
+
+    margin-bottom:12px;
+}
+
+.soil-header h2{
+    font-family:"Playfair Display",serif;
+
+    font-size:43px;
+
+    line-height:1.05;
+
+    margin-bottom:13px;
+}
+
+.soil-header p{
+    max-width:720px;
+
+    font-size:14px;
+
+    line-height:1.75;
+
+    color:rgba(255,255,255,.78);
+}
+
+.soil-symbol{
+    width:105px;
+    height:105px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.13);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:50px;
+
+    border:1px solid rgba(255,255,255,.12);
+}
+
+
+/* =========================================================
+   SOIL CONTENT
+========================================================= */
+
+.soil-content{
+    padding:40px 45px 45px;
+}
+
+
+/* =========================================================
+   QUICK DETAILS
+========================================================= */
+
+.details-grid{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+}
+
+.detail-box{
+    background:var(--cream-light);
+
+    border:1px solid var(--border);
+
+    border-radius:17px;
+
+    padding:20px;
+}
+
+.detail-label{
+    color:var(--muted);
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1.2px;
+
+    margin-bottom:8px;
+}
+
+.detail-value{
+    color:var(--green-dark);
+
+    font-size:16px;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   INFORMATION
+========================================================= */
+
+.info-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:18px;
+
+    margin-top:25px;
+}
+
+.info-card{
+    padding:25px;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    background:var(--white);
+}
+
+.info-icon{
+    width:45px;
+    height:45px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:var(--soft-green);
+
+    font-size:20px;
+
+    margin-bottom:15px;
+}
+
+.info-card h3{
+    font-family:"Playfair Display",serif;
+
+    color:var(--green-dark);
+
+    font-size:22px;
+
+    margin-bottom:9px;
+}
+
+.info-card p{
+    color:var(--muted);
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+
+/* =========================================================
+   CROPS
+========================================================= */
+
+.section-heading{
+    margin-top:42px;
+
+    margin-bottom:20px;
+}
+
+.section-heading .small{
+    color:var(--green);
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+}
+
+.section-heading h3{
+    font-family:"Playfair Display",serif;
+
+    color:var(--green-dark);
+
+    font-size:31px;
+
+    margin-top:6px;
+}
+
+.crop-grid{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:15px;
+}
+
+.crop-card{
+    border:1px solid var(--border);
+
+    background:var(--cream-light);
+
+    border-radius:17px;
+
+    padding:21px;
+
+    transition:.2s;
+}
+
+.crop-card:hover{
+    transform:translateY(-3px);
+
+    box-shadow:0 9px 22px rgba(38,53,38,.06);
+}
+
+.crop-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+}
+
+.crop-icon{
+    font-size:29px;
+}
+
+.crop-rating{
+    font-size:9px;
+
+    font-weight:700;
+
+    padding:6px 9px;
+
+    border-radius:20px;
+
+    background:#e4ebdf;
+
+    color:var(--green-dark);
+}
+
+.crop-card h4{
+    font-size:16px;
+
+    color:var(--green-dark);
+
+    margin-bottom:5px;
+}
+
+.crop-card p{
+    color:var(--muted);
+
+    font-size:11px;
+
+    line-height:1.6;
+}
+
+
+/* =========================================================
+   BOTTOM INFORMATION
+========================================================= */
+
+.bottom-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+
+    margin-top:30px;
+}
+
+.bottom-card{
+    border-radius:20px;
+
+    padding:27px;
+
+    background:var(--green-dark);
+
+    color:white;
+}
+
+.bottom-card.light{
+    background:var(--cream-light);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+}
+
+.bottom-card h3{
+    font-family:"Playfair Display",serif;
+
+    font-size:25px;
+
+    margin-bottom:15px;
+}
+
+.bottom-card p{
+    font-size:13px;
+
+    line-height:1.7;
+
+    color:rgba(255,255,255,.72);
+}
+
+.bottom-card.light p{
+    color:var(--muted);
+}
+
+.list{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:11px;
+}
+
+.list-item{
+    display:flex;
+
+    gap:10px;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+.list-dot{
+    width:22px;
+    height:22px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    font-size:11px;
+}
+
+.light .list-dot{
+    background:var(--soft-green);
+
+    color:var(--green-dark);
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navigation{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-top:28px;
+
+    gap:20px;
+}
+
+.nav-button{
+    min-width:145px;
+
+    height:52px;
+
+    border-radius:30px;
+
+    border:1px solid var(--green);
+
+    background:transparent;
+
+    color:var(--green-dark);
+
+    font-family:inherit;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+}
+
+.nav-button:hover{
+    background:var(--green);
+
+    color:white;
+}
+
+.nav-button.next{
+    background:var(--green);
+
+    color:white;
+}
+
+.nav-button.next:hover{
+    background:var(--green-dark);
+
+    border-color:var(--green-dark);
+}
+
+.nav-button:disabled{
+    opacity:.35;
+
+    cursor:not-allowed;
+
+    background:transparent;
+
+    color:var(--muted);
+}
+
+.nav-button.next:disabled{
+    background:var(--green);
+
+    color:white;
+}
+
+.page-indicator{
+    color:var(--muted);
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    background:var(--green-dark);
+
+    color:white;
+
+    text-align:center;
+
+    padding:35px 20px;
+}
+
+footer h3{
+    font-family:"Playfair Display",serif;
+
+    font-size:25px;
+
+    margin-bottom:7px;
+}
+
+footer p{
+    color:rgba(255,255,255,.62);
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1000px){
+
+    .details-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .crop-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .info-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:750px){
+
+    .navbar{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        min-height:420px;
+
+        padding:55px 6%;
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .search-box{
+        min-height:64px;
+
+        padding-left:18px;
+    }
+
+    .search-btn{
+        min-width:95px;
+
+        height:50px;
+    }
+
+    .main{
+        width:92%;
+    }
+
+    .soil-header{
+        grid-template-columns:1fr;
+
+        padding:32px;
+    }
+
+    .soil-symbol{
+        display:none;
+    }
+
+    .soil-header h2{
+        font-size:36px;
+    }
+
+    .soil-content{
+        padding:30px 25px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .bottom-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:550px){
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .search-box{
+        flex-wrap:wrap;
+
+        padding:10px;
+    }
+
+    .search-icon{
+        margin-left:10px;
+    }
+
+    .search-box input{
+        width:calc(100% - 55px);
+        flex:none;
+    }
+
+    .search-btn{
+        width:100%;
+    }
+
+    .search-results{
+        top:125px;
+    }
+
+    .details-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .crop-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .navigation{
+        flex-wrap:wrap;
+    }
+
+    .nav-button{
+        min-width:125px;
+    }
+
+    .page-indicator{
+        order:3;
+
+        width:100%;
+
+        text-align:center;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Kisan<span>AI</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+<!-- =======================================================
+     HERO
+======================================================== -->
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="eyebrow">
+            🌱 KISANAI SOIL INTELLIGENCE
+        </div>
+
+        <h1>
+            Understand Your Soil.<br>
+            <span>Grow What Belongs There.</span>
+        </h1>
+
+        <p>
+            Explore different soil types, discover what crops can grow
+            best in them, understand water and nutrient needs, and learn
+            simple ways to improve your soil.
+        </p>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-area">
+
+            <div class="search-box">
+
+                <div class="search-icon">
+                    🔍
+                </div>
+
+                <input
+                    type="text"
+                    id="soilSearch"
+                    placeholder="Search for a soil..."
+                    autocomplete="off"
+                >
+
+                <button
+                    class="search-btn"
+                    onclick="searchSoil()">
+                    Search
+                </button>
+
+            </div>
+
+
+            <!-- DROPDOWN RESULTS -->
+
+            <div
+                class="search-results"
+                id="searchResults">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =======================================================
+     MAIN
+======================================================== -->
+
+<main class="main">
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-area">
+
+        <div
+            class="progress-text"
+            id="progressText">
+
+            SOIL 01 OF 12
+
+        </div>
+
+        <div class="progress-track">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SOIL -->
+
+    <section class="soil-section">
+
+
+        <!-- HEADER -->
+
+        <div class="soil-header">
+
+            <div>
+
+                <div
+                    class="soil-number"
+                    id="soilNumber">
+
+                    SOIL TYPE 01
+
+                </div>
+
+                <h2 id="soilName">
+                    Black Soil
+                </h2>
+
+                <p id="soilDescription">
+                    Black soil is a clay-rich soil known for
+                    its excellent moisture-retaining ability
+                    and suitability for several important crops.
+                </p>
+
+            </div>
+
+
+            <div
+                class="soil-symbol"
+                id="soilSymbol">
+
+                🌱
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CONTENT -->
+
+        <div class="soil-content">
+
+
+            <!-- QUICK DETAILS -->
+
+            <div
+                class="details-grid"
+                id="detailsGrid">
+            </div>
+
+
+
+            <!-- THREE INFO CARDS -->
+
+            <div
+                class="info-grid"
+                id="infoGrid">
+            </div>
+
+
+
+            <!-- CROPS -->
+
+            <div class="section-heading">
+
+                <div class="small">
+                    CROP SUITABILITY
+                </div>
+
+                <h3>
+                    What Can You Grow?
+                </h3>
+
+            </div>
+
+
+            <div
+                class="crop-grid"
+                id="cropGrid">
+            </div>
+
+
+
+            <!-- BOTTOM -->
+
+            <div
+                class="bottom-grid"
+                id="bottomGrid">
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- NAVIGATION -->
+
+    <div class="navigation">
+
+        <button
+            class="nav-button"
+            id="prevBtn"
+            onclick="previousSoil()">
+
+            ← Previous
+
+        </button>
+
+
+        <div
+            class="page-indicator"
+            id="pageIndicator">
+
+            1 / 12
+
+        </div>
+
+
+        <button
+            class="nav-button next"
+            id="nextBtn"
+            onclick="nextSoil()">
+
+            Next Soil →
+
+        </button>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =======================================================
+     FOOTER
+======================================================== -->
+
+<footer>
+
+    <h3>
+        KisanAI
+    </h3>
+
+    <p>
+        Practical agricultural information for smarter farming decisions.
+    </p>
+
+</footer>
+
+
+
+<script>
+
+
+/* =========================================================
+   SOIL DATABASE
+========================================================= */
+
+const soils = [
+
+{
+    name:"Black Soil",
+    symbol:"🌱",
+
+    description:
+    "Black soil is a clay-rich soil with excellent moisture-retaining capacity. It is widely valued for crops such as cotton, soybean, wheat and pulses.",
+
+    pH:"6.0 – 7.5",
+    texture:"Clay-rich",
+    water:"Moderate",
+    drainage:"Moderate",
+    fertility:"High",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Black soil stores water for long periods. Irrigation should be managed carefully to prevent waterlogging."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"It commonly contains calcium, magnesium and iron. Nitrogen and phosphorus may need supplementation based on soil testing."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Warm conditions with controlled moisture are generally suitable for many crops grown in black soil."
+        }
+    ],
+
+    crops:[
+        ["🌿","Cotton","Excellent"],
+        ["🌱","Soybean","Excellent"],
+        ["🌾","Wheat","Suitable"],
+        ["🫘","Chickpea","Suitable"]
+    ],
+
+    problems:[
+        "Can become hard when dry.",
+        "Poor drainage may cause waterlogging.",
+        "Cracking can occur during dry periods."
+    ],
+
+    improvements:[
+        "Add well-decomposed organic manure.",
+        "Maintain proper field drainage.",
+        "Use crop rotation with pulses.",
+        "Apply fertilizers according to soil testing."
+    ]
+},
+
+
+{
+    name:"Red Soil",
+    symbol:"🌾",
+
+    description:
+    "Red soil gets its characteristic colour mainly from iron compounds. It is generally well drained and can support many crops when fertility and moisture are properly managed.",
+
+    pH:"5.5 – 7.0",
+    texture:"Sandy to loamy",
+    water:"Moderate",
+    drainage:"Good",
+    fertility:"Moderate",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Water can move through red soil relatively quickly. Irrigation should be adjusted during dry weather."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Organic matter and balanced applications of nitrogen, phosphorus and potassium can improve productivity."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Warm conditions with adequate moisture and good drainage are favourable."
+        }
+    ],
+
+    crops:[
+        ["🥜","Groundnut","Excellent"],
+        ["🌾","Millet","Excellent"],
+        ["🫘","Pulses","Suitable"],
+        ["🥔","Potato","Suitable"]
+    ],
+
+    problems:[
+        "Can have low organic matter.",
+        "Moisture may be lost quickly.",
+        "Some areas can be nutrient deficient."
+    ],
+
+    improvements:[
+        "Add compost and farmyard manure.",
+        "Use mulch to reduce evaporation.",
+        "Follow soil-test based fertilization.",
+        "Use erosion-control practices."
+    ]
+},
+
+
+{
+    name:"Alluvial Soil",
+    symbol:"🌊",
+
+    description:
+    "Alluvial soil is formed from river-deposited sediments and is generally fertile. It supports a very wide variety of crops across different agricultural regions.",
+
+    pH:"6.5 – 8.0",
+    texture:"Sandy loam to clay",
+    water:"Moderate",
+    drainage:"Good",
+    fertility:"High",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Water requirements depend on the crop. Proper irrigation and drainage help maintain productivity."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Nutrient levels can vary significantly by location, so periodic soil testing is useful."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Its versatility makes it suitable for cereals, pulses, vegetables, fruits and commercial crops."
+        }
+    ],
+
+    crops:[
+        ["🌾","Rice","Excellent"],
+        ["🌾","Wheat","Excellent"],
+        ["🥬","Vegetables","Excellent"],
+        ["🌱","Sugarcane","Suitable"]
+    ],
+
+    problems:[
+        "Nutrient levels vary between fields.",
+        "Some areas can have drainage problems.",
+        "Repeated cropping can reduce nutrients."
+    ],
+
+    improvements:[
+        "Use soil testing regularly.",
+        "Maintain organic matter.",
+        "Practice crop rotation.",
+        "Avoid unnecessary fertilizer use."
+    ]
+},
+
+
+{
+    name:"Sandy Soil",
+    symbol:"🏜️",
+
+    description:
+    "Sandy soil contains relatively large particles and drains quickly. It can support several crops when water and nutrients are managed carefully.",
+
+    pH:"5.5 – 7.5",
+    texture:"Coarse",
+    water:"High",
+    drainage:"Excellent",
+    fertility:"Low – Moderate",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Water moves through sandy soil quickly, so irrigation may need to be more frequent."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Nutrients may leach easily. Organic matter can help improve nutrient and moisture retention."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Good drainage makes it useful for crops that dislike standing water."
+        }
+    ],
+
+    crops:[
+        ["🥜","Groundnut","Excellent"],
+        ["🥕","Carrot","Excellent"],
+        ["🍉","Watermelon","Suitable"],
+        ["🌾","Millet","Suitable"]
+    ],
+
+    problems:[
+        "Low water-holding capacity.",
+        "Nutrients can leach easily.",
+        "Organic matter may be low."
+    ],
+
+    improvements:[
+        "Add compost regularly.",
+        "Use mulch.",
+        "Consider efficient irrigation.",
+        "Avoid excessive fertilizer applications."
+    ]
+},
+
+
+{
+    name:"Clay Soil",
+    symbol:"🪨",
+
+    description:
+    "Clay soil contains very fine particles and can hold large amounts of water and nutrients. Its main challenge is maintaining good drainage and aeration.",
+
+    pH:"6.0 – 7.5",
+    texture:"Very fine",
+    water:"Moderate",
+    drainage:"Poor – Moderate",
+    fertility:"High",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Clay soil holds water for longer periods. Avoid excessive irrigation and standing water."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Clay can hold nutrients effectively, but availability depends on pH and soil condition."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"It can support moisture-loving crops when adequate drainage and soil structure are maintained."
+        }
+    ],
+
+    crops:[
+        ["🌾","Rice","Excellent"],
+        ["🥬","Cabbage","Suitable"],
+        ["🌾","Wheat","Suitable"],
+        ["🫘","Pulses","Suitable"]
+    ],
+
+    problems:[
+        "Can become waterlogged.",
+        "Can become hard when dry.",
+        "Poor aeration can affect roots."
+    ],
+
+    improvements:[
+        "Improve field drainage.",
+        "Add organic matter.",
+        "Avoid working soil when very wet.",
+        "Practice suitable crop rotation."
+    ]
+},
+
+
+{
+    name:"Laterite Soil",
+    symbol:"🌿",
+
+    description:
+    "Laterite soil develops under high rainfall and weathering conditions. It is commonly acidic and benefits from careful nutrient and organic matter management.",
+
+    pH:"5.0 – 6.5",
+    texture:"Gravelly to loamy",
+    water:"Moderate",
+    drainage:"Good",
+    fertility:"Low – Moderate",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Good drainage can result in faster moisture loss, so irrigation should match crop and rainfall."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Organic matter and appropriate fertilizers can help maintain crop productivity."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Well-drained and warm conditions are suitable for several plantation and horticultural crops."
+        }
+    ],
+
+    crops:[
+        ["🥜","Cashew","Excellent"],
+        ["🍵","Tea","Suitable"],
+        ["☕","Coffee","Suitable"],
+        ["🥭","Mango","Suitable"]
+    ],
+
+    problems:[
+        "Can be acidic.",
+        "May have low nutrient availability.",
+        "Heavy rainfall can cause nutrient loss."
+    ],
+
+    improvements:[
+        "Test soil pH.",
+        "Add organic matter.",
+        "Use suitable soil amendments based on testing.",
+        "Control erosion."
+    ]
+},
+
+
+{
+    name:"Loamy Soil",
+    symbol:"🌻",
+
+    description:
+    "Loamy soil contains a balanced mixture of sand, silt and clay. Its combination of drainage, moisture retention and fertility makes it highly suitable for many crops.",
+
+    pH:"6.0 – 7.5",
+    texture:"Balanced",
+    water:"Moderate",
+    drainage:"Good",
+    fertility:"High",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Loamy soil usually provides a good balance between water retention and drainage."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"It can hold nutrients effectively when organic matter and soil fertility are maintained."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"It is suitable for a broad range of cereals, vegetables, fruits and pulses."
+        }
+    ],
+
+    crops:[
+        ["🌾","Wheat","Excellent"],
+        ["🌽","Maize","Excellent"],
+        ["🥕","Vegetables","Excellent"],
+        ["🍅","Tomato","Excellent"]
+    ],
+
+    problems:[
+        "Fertility can decline with continuous cropping.",
+        "Compaction can occur with heavy machinery.",
+        "Nutrient balance can change over time."
+    ],
+
+    improvements:[
+        "Maintain organic matter.",
+        "Rotate crops.",
+        "Avoid unnecessary tillage.",
+        "Use soil testing."
+    ]
+},
+
+
+{
+    name:"Saline / Alkaline Soil",
+    symbol:"🧂",
+
+    description:
+    "Saline and alkaline soils contain excess soluble salts or high alkalinity that can restrict crop growth. Careful water and soil management is important.",
+
+    pH:"7.5 – 9.0+",
+    texture:"Variable",
+    water:"Moderate",
+    drainage:"Variable",
+    fertility:"Low – Moderate",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Good-quality irrigation water and proper drainage are important for managing salt accumulation."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"High salt levels can interfere with nutrient uptake, even when nutrients are present in the soil."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Salt-tolerant crops may perform better while soil reclamation measures are implemented."
+        }
+    ],
+
+    crops:[
+        ["🌾","Barley","Suitable"],
+        ["🌿","Cotton","Suitable"],
+        ["🌾","Wheat","Suitable"],
+        ["🌱","Mustard","Suitable"]
+    ],
+
+    problems:[
+        "Excess salt can affect germination.",
+        "Nutrient uptake can be restricted.",
+        "Poor drainage can worsen salt accumulation."
+    ],
+
+    improvements:[
+        "Improve drainage.",
+        "Use good-quality irrigation water.",
+        "Apply soil amendments only when recommended by testing.",
+        "Grow suitable salt-tolerant crops."
+    ]
+},
+
+
+{
+    name:"Peaty Soil",
+    symbol:"🍂",
+
+    description:
+    "Peaty soil contains high amounts of partially decomposed organic material. It can hold considerable moisture and is often acidic.",
+
+    pH:"4.5 – 6.5",
+    texture:"Organic-rich",
+    water:"High",
+    drainage:"Poor – Moderate",
+    fertility:"Variable",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Peaty soil can retain substantial moisture, so irrigation should be carefully managed."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"It contains considerable organic matter, but nutrient availability depends on decomposition and soil chemistry."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Drainage, pH management and crop selection are important for productive cultivation."
+        }
+    ],
+
+    crops:[
+        ["🥬","Leafy Vegetables","Suitable"],
+        ["🥔","Potato","Suitable"],
+        ["🥕","Carrot","Suitable"],
+        ["🌾","Certain Grasses","Suitable"]
+    ],
+
+    problems:[
+        "Can be highly acidic.",
+        "May remain too wet.",
+        "Nutrient availability can vary."
+    ],
+
+    improvements:[
+        "Improve drainage where needed.",
+        "Test and manage soil pH.",
+        "Avoid unnecessary disturbance.",
+        "Use crop-specific nutrient recommendations."
+    ]
+},
+
+
+{
+    name:"Mountain / Forest Soil",
+    symbol:"🏔️",
+
+    description:
+    "Mountain and forest soils vary widely depending on elevation, vegetation, rainfall and slope. They often contain valuable organic matter.",
+
+    pH:"5.0 – 7.0",
+    texture:"Loamy to variable",
+    water:"Moderate",
+    drainage:"Good",
+    fertility:"Moderate",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Rainfall often contributes significantly to moisture. Irrigation depends on location and crop."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Organic matter can be important for maintaining soil structure and nutrient cycling."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Crop selection should consider elevation, temperature, slope and local climate."
+        }
+    ],
+
+    crops:[
+        ["🍎","Apple","Suitable"],
+        ["🍵","Tea","Suitable"],
+        ["🥔","Potato","Suitable"],
+        ["🌾","Millets","Suitable"]
+    ],
+
+    problems:[
+        "Soil erosion on steep slopes.",
+        "Low temperatures at higher elevations.",
+        "Nutrient loss can occur through erosion."
+    ],
+
+    improvements:[
+        "Use contour farming.",
+        "Maintain vegetation cover.",
+        "Use terraces where appropriate.",
+        "Add organic matter."
+    ]
+},
+
+
+{
+    name:"Desert Soil",
+    symbol:"🏜️",
+
+    description:
+    "Desert soils are generally sandy, dry and low in organic matter. Agricultural production depends heavily on water availability and careful soil management.",
+
+    pH:"7.0 – 8.5",
+    texture:"Sandy",
+    water:"High",
+    drainage:"Excellent",
+    fertility:"Low",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Water management is critical because sandy soil can lose moisture rapidly."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Organic matter and balanced fertilization can help improve soil productivity."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"Drought-tolerant crops and efficient irrigation systems are particularly valuable."
+        }
+    ],
+
+    crops:[
+        ["🌾","Millet","Excellent"],
+        ["🥜","Groundnut","Suitable"],
+        ["🌿","Guar","Suitable"],
+        ["🌱","Cumin","Suitable"]
+    ],
+
+    problems:[
+        "Very low moisture.",
+        "Low organic matter.",
+        "Wind erosion can occur.",
+        "Salinity may develop in irrigated areas."
+    ],
+
+    improvements:[
+        "Use efficient irrigation.",
+        "Add organic matter.",
+        "Use windbreaks where suitable.",
+        "Select drought-tolerant crops."
+    ]
+},
+
+
+{
+    name:"Silt Soil",
+    symbol:"🌾",
+
+    description:
+    "Silt soil contains fine particles that can hold moisture and nutrients well. It can be productive but requires care to prevent compaction and erosion.",
+
+    pH:"6.0 – 7.5",
+    texture:"Fine",
+    water:"Moderate",
+    drainage:"Moderate – Good",
+    fertility:"High",
+
+    info:[
+        {
+            icon:"💧",
+            title:"Water Needs",
+            text:"Silt can retain a useful amount of water, but drainage should be monitored after heavy rainfall."
+        },
+        {
+            icon:"🧪",
+            title:"Nutrients",
+            text:"Silt can be naturally fertile, although nutrients should be maintained through balanced crop management."
+        },
+        {
+            icon:"☀️",
+            title:"Best Conditions",
+            text:"It can support cereals, vegetables and many other crops when erosion is controlled."
+        }
+    ],
+
+    crops:[
+        ["🌾","Wheat","Excellent"],
+        ["🌽","Maize","Excellent"],
+        ["🥬","Vegetables","Excellent"],
+        ["🌱","Pulses","Suitable"]
+    ],
+
+    problems:[
+        "Highly vulnerable to erosion.",
+        "Can become compacted.",
+        "May lose structure when heavily disturbed."
+    ],
+
+    improvements:[
+        "Maintain plant cover.",
+        "Use minimum or appropriate tillage.",
+        "Add organic matter.",
+        "Use erosion-control methods."
+    ]
+}
+
+];
+
+
+/* =========================================================
+   CURRENT SOIL
+========================================================= */
+
+let currentSoil = 0;
+
+
+/* =========================================================
+   LOAD SOIL
+========================================================= */
+
+function loadSoil(index){
+
+    currentSoil = index;
+
+    const soil = soils[index];
+
+
+    document.getElementById("soilNumber").textContent =
+        "SOIL TYPE " + String(index + 1).padStart(2,"0");
+
+    document.getElementById("soilName").textContent =
+        soil.name;
+
+    document.getElementById("soilDescription").textContent =
+        soil.description;
+
+    document.getElementById("soilSymbol").textContent =
+        soil.symbol;
+
+
+    document.getElementById("progressText").textContent =
+        "SOIL " +
+        String(index + 1).padStart(2,"0") +
+        " OF " +
+        soils.length;
+
+    document.getElementById("pageIndicator").textContent =
+        (index + 1) + " / " + soils.length;
+
+    document.getElementById("progressBar").style.width =
+        ((index + 1) / soils.length * 100) + "%";
+
+
+    /* DETAILS */
+
+    document.getElementById("detailsGrid").innerHTML = `
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                IDEAL pH
+            </div>
+
+            <div class="detail-value">
+                ${soil.pH}
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                TEXTURE
+            </div>
+
+            <div class="detail-value">
+                ${soil.texture}
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                WATER NEED
+            </div>
+
+            <div class="detail-value">
+                ${soil.water}
+            </div>
+
+        </div>
+
+
+        <div class="detail-box">
+
+            <div class="detail-label">
+                FERTILITY
+            </div>
+
+            <div class="detail-value">
+                ${soil.fertility}
+            </div>
+
+        </div>
+
+    `;
+
+
+    /* INFO CARDS */
+
+    document.getElementById("infoGrid").innerHTML =
+        soil.info.map(item => `
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ${item.icon}
+                </div>
+
+                <h3>
+                    ${item.title}
+                </h3>
+
+                <p>
+                    ${item.text}
+                </p>
+
+            </div>
+
+        `).join("");
+
+
+    /* CROPS */
+
+    document.getElementById("cropGrid").innerHTML =
+        soil.crops.map(crop => `
+
+            <div class="crop-card">
+
+                <div class="crop-top">
+
+                    <div class="crop-icon">
+                        ${crop[0]}
+                    </div>
+
+                    <div class="crop-rating">
+                        ${crop[2]}
+                    </div>
+
+                </div>
+
+                <h4>
+                    ${crop[1]}
+                </h4>
+
+                <p>
+                    A potentially suitable crop for
+                    ${soil.name.toLowerCase()}.
+                </p>
+
+            </div>
+
+        `).join("");
+
+
+    /* BOTTOM CARDS */
+
+    document.getElementById("bottomGrid").innerHTML = `
+
+        <div class="bottom-card">
+
+            <h3>
+                Common Soil Challenges
+            </h3>
+
+            <div class="list">
+
+                ${soil.problems.map(problem => `
+
+                    <div class="list-item">
+
+                        <div class="list-dot">
+                            !
+                        </div>
+
+                        <div>
+                            ${problem}
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        </div>
+
+
+        <div class="bottom-card light">
+
+            <h3>
+                How to Improve It
+            </h3>
+
+            <div class="list">
+
+                ${soil.improvements.map(improvement => `
+
+                    <div class="list-item">
+
+                        <div class="list-dot">
+                            ✓
+                        </div>
+
+                        <div>
+                            ${improvement}
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    /* BUTTONS */
+
+    const prev =
+        document.getElementById("prevBtn");
+
+    const next =
+        document.getElementById("nextBtn");
+
+
+    prev.disabled =
+        index === 0;
+
+    next.disabled =
+        index === soils.length - 1;
+
+}
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+function nextSoil(){
+
+    if(currentSoil < soils.length - 1){
+
+        loadSoil(currentSoil + 1);
+
+        window.scrollTo({
+            top:document.querySelector(".progress-area").offsetTop - 100,
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+/* =========================================================
+   PREVIOUS
+========================================================= */
+
+function previousSoil(){
+
+    if(currentSoil > 0){
+
+        loadSoil(currentSoil - 1);
+
+        window.scrollTo({
+            top:document.querySelector(".progress-area").offsetTop - 100,
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+/* =========================================================
+   SEARCH DROPDOWN
+========================================================= */
+
+const searchInput =
+    document.getElementById("soilSearch");
+
+const searchResults =
+    document.getElementById("searchResults");
+
+
+searchInput.addEventListener("input",function(){
+
+    const value =
+        this.value.trim().toLowerCase();
+
+
+    if(!value){
+
+        searchResults.style.display = "none";
+
+        searchResults.innerHTML = "";
+
+        return;
+
+    }
+
+
+    const matches =
+        soils.filter(soil =>
+            soil.name.toLowerCase().includes(value)
+        );
+
+
+    if(matches.length === 0){
+
+        searchResults.innerHTML = `
+            <div class="no-results">
+                No soil type found. Try Black, Red, Sandy, Clay, Loamy...
+            </div>
+        `;
+
+        searchResults.style.display = "block";
+
+        return;
+
+    }
+
+
+    searchResults.innerHTML =
+        matches.map(soil => {
+
+            const index =
+                soils.indexOf(soil);
+
+            return `
+
+                <div
+                    class="search-result"
+                    onclick="selectSoil(${index})">
+
+                    <div class="result-icon">
+                        ${soil.symbol}
+                    </div>
+
+                    <div>
+
+                        <div class="result-name">
+                            ${soil.name}
+                        </div>
+
+                        <div class="result-text">
+                            pH ${soil.pH} · ${soil.texture} · ${soil.fertility} fertility
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
+
+    searchResults.style.display = "block";
+
+});
+
+
+/* =========================================================
+   SELECT SEARCH RESULT
+========================================================= */
+
+function selectSoil(index){
+
+    loadSoil(index);
+
+    searchInput.value = soils[index].name;
+
+    searchResults.style.display = "none";
+
+    document.querySelector(".progress-area").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
+
+/* =========================================================
+   SEARCH BUTTON
+========================================================= */
+
+function searchSoil(){
+
+    const value =
+        searchInput.value.trim().toLowerCase();
+
+
+    if(!value){
+
+        searchInput.focus();
+
+        return;
+
+    }
+
+
+    const exactMatch =
+        soils.findIndex(
+            soil =>
+            soil.name.toLowerCase() === value
+        );
+
+
+    if(exactMatch !== -1){
+
+        selectSoil(exactMatch);
+
+        return;
+
+    }
+
+
+    const partialMatch =
+        soils.findIndex(
+            soil =>
+            soil.name.toLowerCase().includes(value)
+        );
+
+
+    if(partialMatch !== -1){
+
+        selectSoil(partialMatch);
+
+        return;
+
+    }
+
+
+    searchResults.innerHTML = `
+
+        <div class="no-results">
+
+            No soil type found.
+            Try searching for Black Soil, Red Soil,
+            Sandy Soil, Clay Soil or Loamy Soil.
+
+        </div>
+
+    `;
+
+    searchResults.style.display = "block";
+
+}
+
+
+/* =========================================================
+   ENTER KEY SEARCH
+========================================================= */
+
+searchInput.addEventListener("keydown",function(event){
+
+    if(event.key === "Enter"){
+
+        searchSoil();
+
+    }
+
+});
+
+
+/* =========================================================
+   CLOSE SEARCH WHEN CLICKING OUTSIDE
+========================================================= */
+
+document.addEventListener("click",function(event){
+
+    const searchArea =
+        document.querySelector(".search-area");
+
+    if(!searchArea.contains(event.target)){
+
+        searchResults.style.display = "none";
+
+    }
+
+});
+
+
+/* =========================================================
+   KEYBOARD NAVIGATION
+========================================================= */
+
+document.addEventListener("keydown",function(event){
+
+    if(
+        document.activeElement === searchInput &&
+        event.key !== "ArrowLeft" &&
+        event.key !== "ArrowRight"
+    ){
+        return;
+    }
+
+
+    if(event.key === "ArrowRight"){
+
+        nextSoil();
+
+    }
+
+
+    if(event.key === "ArrowLeft"){
+
+        previousSoil();
+
+    }
+
+});
+
+
+/* =========================================================
+   START
+========================================================= */
+
+loadSoil(0);
+
+</script>
+
+</body>
+
+</html>

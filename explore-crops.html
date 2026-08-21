@@ -1,0 +1,3337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanAI | Explore Crops</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "DM Sans", sans-serif;
+            background: #f7f4eb;
+            color: #293127;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .explore-page {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(112, 139, 103, 0.08),
+                    transparent 30%
+                ),
+                #f7f4eb;
+
+            padding-bottom: 60px;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        .explore-header {
+            height: 82px;
+
+            background: rgba(251,250,246,0.96);
+
+            border-bottom:
+                1px solid rgba(60,70,54,.08);
+
+            display: flex;
+            align-items: center;
+        }
+
+        .explore-navbar {
+            width: min(1250px, calc(100% - 60px));
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+
+            color: inherit;
+        }
+
+        .brand-icon {
+            font-size: 27px;
+        }
+
+        .brand-text strong {
+            display: block;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 23px;
+            line-height: 1;
+
+            color: #203c27;
+        }
+
+        .brand-text small {
+            display: block;
+
+            margin-top: 4px;
+
+            font-size: 9px;
+            letter-spacing: .6px;
+
+            color: #70766d;
+        }
+
+        .back-home {
+            color: #315c36;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .book-intro {
+            text-align: center;
+
+            padding: 48px 20px 28px;
+        }
+
+        .book-label {
+            display: inline-flex;
+
+            align-items: center;
+            gap: 8px;
+
+            padding: 9px 17px;
+
+            border-radius: 30px;
+
+            background: #e9f1e5;
+            color: #426644;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 1.3px;
+        }
+
+        .book-intro h1 {
+            margin: 17px 0 8px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(40px, 5vw, 58px);
+
+            font-weight: 600;
+
+            color: #21462a;
+        }
+
+        .book-intro h1 em {
+            font-style: normal;
+            color: #66815f;
+        }
+
+        .book-intro p {
+            max-width: 620px;
+
+            margin: auto;
+
+            color: #70766f;
+
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .book-search {
+            width: min(650px, calc(100% - 40px));
+
+            margin: 0 auto 38px;
+
+            display: flex;
+            align-items: center;
+
+            background: #fffefa;
+
+            border:
+                1px solid #dce4d8;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 25px rgba(39,66,42,.06);
+
+            overflow: hidden;
+        }
+
+        .search-icon {
+            padding-left: 18px;
+            font-size: 20px;
+        }
+
+        .book-search input {
+            flex: 1;
+
+            height: 54px;
+
+            border: 0;
+            outline: none;
+
+            padding: 0 14px;
+
+            background: transparent;
+
+            font-size: 14px;
+
+            color: #304233;
+        }
+
+        .search-button {
+            height: 43px;
+
+            margin-right: 6px;
+
+            padding: 0 22px;
+
+            border: 0;
+
+            border-radius: 11px;
+
+            background: #315d38;
+            color: white;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .search-button:hover {
+            background: #244b2c;
+        }
+
+
+        /* =====================================================
+           BOOK
+        ===================================================== */
+
+        .book-wrapper {
+            width: min(1120px, calc(100% - 40px));
+
+            margin: auto;
+
+            perspective: 2200px;
+        }
+
+        .book {
+            position: relative;
+
+            width: 100%;
+
+            min-height: 650px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            background: #e9e4d8;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 30px 70px rgba(36,52,37,.18),
+                0 8px 20px rgba(36,52,37,.08);
+
+            overflow: hidden;
+
+            perspective: 1800px;
+
+            transform-style: preserve-3d;
+        }
+
+
+        /* =====================================================
+           PAGES
+        ===================================================== */
+
+        .page {
+            position: relative;
+
+            min-height: 650px;
+
+            padding: 48px 50px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(50,65,48,.035),
+                    transparent 8%,
+                    transparent 92%,
+                    rgba(50,65,48,.035)
+                ),
+                #fffef9;
+
+            overflow: hidden;
+        }
+
+        .left-page {
+            border-right: 1px solid #dedbd1;
+        }
+
+        .right-page {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(50,65,48,.05),
+                    transparent 8%,
+                    transparent 92%,
+                    rgba(50,65,48,.025)
+                ),
+                #fbfaf4;
+
+            transform-style: preserve-3d;
+
+            backface-visibility: hidden;
+        }
+
+
+        /* =====================================================
+           BOOK CENTER / SPINE
+        ===================================================== */
+
+        .book::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            top: 0;
+            bottom: 0;
+
+            width: 5px;
+
+            transform: translateX(-50%);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(40,50,40,.16),
+                    rgba(255,255,255,.75),
+                    rgba(40,50,40,.12)
+                );
+
+            box-shadow:
+                0 0 12px rgba(30,40,30,.10);
+
+            z-index: 50;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           PAGE NUMBER
+        ===================================================== */
+
+        .page-number {
+            position: absolute;
+
+            bottom: 20px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: #9a9b91;
+
+            font-size: 10px;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           CONTENTS
+        ===================================================== */
+
+        .contents-header {
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+        .contents-header span {
+            color: #69815f;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+        }
+
+        .contents-header h2 {
+            margin: 8px 0 5px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 34px;
+
+            color: #254c2c;
+        }
+
+        .contents-header p {
+            color: #858980;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           CONTENT LIST
+        ===================================================== */
+
+        .contents-list {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            column-gap: 30px;
+            row-gap: 3px;
+
+            max-height: 480px;
+
+            overflow-y: auto;
+
+            padding-right: 5px;
+        }
+
+        .contents-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .contents-list::-webkit-scrollbar-thumb {
+            background: #c8d3c2;
+
+            border-radius: 10px;
+        }
+
+        .contents-letter {
+            grid-column: 1 / -1;
+
+            margin-top: 12px;
+            margin-bottom: 5px;
+
+            color: #65805d;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 18px;
+
+            font-weight: 600;
+        }
+
+        .crop-link {
+            display: flex;
+
+            align-items: center;
+
+            width: 100%;
+
+            padding: 8px 5px;
+
+            border: 0;
+
+            border-bottom:
+                1px dotted #d5d8d0;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            color: #4b564d;
+
+            font-size: 12px;
+
+            text-align: left;
+
+            transition: .2s;
+        }
+
+        .crop-link:hover {
+            color: #285c31;
+
+            padding-left: 10px;
+
+            background: rgba(233,241,229,.45);
+        }
+
+        .crop-link .crop-emoji {
+            width: 25px;
+
+            font-size: 16px;
+        }
+
+        .crop-link .crop-name {
+            flex: 1;
+        }
+
+        .crop-link .crop-page {
+            color: #9a9d95;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           CROP PAGE
+        ===================================================== */
+
+        .crop-page {
+            display: flex;
+
+            flex-direction: column;
+
+            transform-style: preserve-3d;
+
+            backface-visibility: hidden;
+        }
+
+
+        /* =====================================================
+           CROP TOP
+        ===================================================== */
+
+        .crop-top {
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+
+            padding-bottom: 25px;
+
+            border-bottom:
+                1px solid #e8e7df;
+        }
+
+        .crop-big-icon {
+            width: 105px;
+            height: 105px;
+
+            flex: 0 0 auto;
+
+            display: grid;
+
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: #edf4e9;
+
+            border:
+                1px solid #dce7d8;
+
+            font-size: 55px;
+
+            box-shadow:
+                0 8px 20px rgba(50,80,50,.06);
+        }
+
+        .crop-title {
+            flex: 1;
+        }
+
+        .crop-title .small-label {
+            color: #71806e;
+
+            font-size: 10px;
+
+            letter-spacing: 1.2px;
+
+            font-weight: 700;
+        }
+
+        .crop-title h2 {
+            margin: 6px 0 3px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 40px;
+
+            color: #214a2a;
+        }
+
+        .crop-title p {
+            margin: 0;
+
+            color: #7b8079;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .crop-about {
+            padding: 24px 0 18px;
+        }
+
+        .crop-about h3 {
+            margin: 0 0 9px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 21px;
+
+            color: #315638;
+        }
+
+        .crop-about p {
+            margin: 0;
+
+            color: #737870;
+
+            font-size: 12px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =====================================================
+           DETAILS
+        ===================================================== */
+
+        .crop-details {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+            margin-top: 4px;
+        }
+
+        .detail-box {
+            min-height: 68px;
+
+            padding: 12px 14px;
+
+            border:
+                1px solid #e4e8df;
+
+            border-radius: 12px;
+
+            background: #f8faf5;
+
+            transition: .2s;
+        }
+
+        .detail-box:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 5px 15px rgba(50,80,50,.05);
+        }
+
+        .detail-box span {
+            display: block;
+
+            color: #858a83;
+
+            font-size: 10px;
+        }
+
+        .detail-box strong {
+            display: block;
+
+            margin-top: 6px;
+
+            color: #334d38;
+
+            font-size: 12px;
+
+            line-height: 1.35;
+        }
+
+
+        /* =====================================================
+           EXTRA INFORMATION
+        ===================================================== */
+
+        .extra-information {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .info-card {
+            padding: 12px 14px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid #e4e8df;
+
+            background: #f4f7ef;
+        }
+
+        .info-card h4 {
+            margin: 0 0 7px;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: 14px;
+
+            color: #315638;
+        }
+
+        .info-card p {
+            margin: 0;
+
+            color: #737870;
+
+            font-size: 10px;
+
+            line-height: 1.55;
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ===================================================== */
+
+        .book-navigation {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-top: auto;
+
+            padding-top: 18px;
+        }
+
+        .book-nav-button {
+            border: 0;
+
+            background: transparent;
+
+            color: #315d38;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            padding: 8px;
+
+            transition: .2s;
+        }
+
+        .book-nav-button:hover {
+            transform: translateX(3px);
+        }
+
+        .book-nav-button.previous:hover {
+            transform: translateX(-3px);
+        }
+
+        .book-nav-button:disabled {
+            color: #b5b8b1;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+        .crop-counter {
+            color: #92968e;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           REAL BOOK FLIP
+        ===================================================== */
+
+        .page-turn {
+            animation:
+                flipNext
+                .75s
+                ease-in-out;
+        }
+
+        @keyframes flipNext {
+
+            0% {
+                transform:
+                    perspective(1800px)
+                    rotateY(0deg);
+
+                opacity: 1;
+            }
+
+            20% {
+                transform:
+                    perspective(1800px)
+                    rotateY(-25deg);
+
+                opacity: .98;
+            }
+
+            45% {
+                transform:
+                    perspective(1800px)
+                    rotateY(-75deg);
+
+                opacity: .75;
+            }
+
+            50% {
+                transform:
+                    perspective(1800px)
+                    rotateY(-90deg);
+
+                opacity: .35;
+            }
+
+            70% {
+                transform:
+                    perspective(1800px)
+                    rotateY(-35deg);
+
+                opacity: .85;
+            }
+
+            100% {
+                transform:
+                    perspective(1800px)
+                    rotateY(0deg);
+
+                opacity: 1;
+            }
+        }
+
+
+        .page-turn-back {
+            animation:
+                flipPrevious
+                .75s
+                ease-in-out;
+        }
+
+        @keyframes flipPrevious {
+
+            0% {
+                transform:
+                    perspective(1800px)
+                    rotateY(0deg);
+
+                opacity: 1;
+            }
+
+            20% {
+                transform:
+                    perspective(1800px)
+                    rotateY(25deg);
+
+                opacity: .98;
+            }
+
+            45% {
+                transform:
+                    perspective(1800px)
+                    rotateY(75deg);
+
+                opacity: .75;
+            }
+
+            50% {
+                transform:
+                    perspective(1800px)
+                    rotateY(90deg);
+
+                opacity: .35;
+            }
+
+            70% {
+                transform:
+                    perspective(1800px)
+                    rotateY(35deg);
+
+                opacity: .85;
+            }
+
+            100% {
+                transform:
+                    perspective(1800px)
+                    rotateY(0deg);
+
+                opacity: 1;
+            }
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .book-footer {
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #8a8d85;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media(max-width: 800px) {
+
+            .explore-navbar {
+                width: calc(100% - 30px);
+            }
+
+            .back-home {
+                font-size: 12px;
+            }
+
+            .book {
+                grid-template-columns: 1fr;
+
+                min-height: auto;
+            }
+
+            .book::after {
+                display: none;
+            }
+
+            .page {
+                min-height: auto;
+
+                padding: 35px 25px;
+            }
+
+            .left-page {
+                border-right: 0;
+
+                border-bottom:
+                    1px solid #dedbd1;
+            }
+
+            .contents-list {
+                max-height: none;
+            }
+
+            .crop-top {
+                gap: 15px;
+            }
+
+            .crop-big-icon {
+                width: 80px;
+                height: 80px;
+
+                font-size: 40px;
+            }
+
+            .crop-title h2 {
+                font-size: 31px;
+            }
+
+            .page-turn,
+            .page-turn-back {
+                animation-duration: .6s;
+            }
+        }
+
+
+        @media(max-width: 500px) {
+
+            .book-intro {
+                padding-top: 35px;
+            }
+
+            .book-intro h1 {
+                font-size: 38px;
+            }
+
+            .book-search {
+                width: calc(100% - 25px);
+            }
+
+            .search-button {
+                padding: 0 15px;
+            }
+
+            .contents-list {
+                grid-template-columns: 1fr;
+            }
+
+            .crop-details {
+                grid-template-columns: 1fr;
+            }
+
+            .extra-information {
+                grid-template-columns: 1fr;
+            }
+
+            .crop-top {
+                align-items: flex-start;
+            }
+
+            .crop-title h2 {
+                font-size: 27px;
+            }
+
+            .crop-big-icon {
+                width: 70px;
+                height: 70px;
+
+                font-size: 34px;
+            }
+        }
+        /* =========================================================
+   KISANAI FARM LANDSCAPE BACKGROUND
+   ONLY BACKGROUND — DOES NOT CHANGE EXISTING CONTENT
+========================================================= */
+
+.explore-page {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #ffffff 0%,
+            #ffffff 43%,
+            #f7faf5 58%,
+            #e8f0e3 68%,
+            #b8d19f 78%,
+            #759c62 100%
+        ) !important;
+}
+
+
+/* ---------------------------------------------------------
+   SOFT SKY CLOUDS
+--------------------------------------------------------- */
+
+.explore-page::before {
+    content: "";
+
+    position: absolute;
+
+    left: -80px;
+    right: -80px;
+    bottom: 0;
+
+    height: 48%;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    background:
+
+        /* left cloud */
+        radial-gradient(
+            ellipse 130px 65px at 3% 42%,
+            rgba(255,255,255,.88) 0 55%,
+            transparent 57%
+        ),
+
+        /* right cloud */
+        radial-gradient(
+            ellipse 150px 70px at 97% 32%,
+            rgba(255,255,255,.88) 0 55%,
+            transparent 57%
+        ),
+
+        /* middle soft cloud */
+        radial-gradient(
+            ellipse 100px 45px at 50% 23%,
+            rgba(255,255,255,.45) 0 50%,
+            transparent 52%
+        ),
+
+        /* distant hills */
+        radial-gradient(
+            ellipse 380px 130px at 15% 83%,
+            #b9d2aa 0 58%,
+            transparent 60%
+        ),
+
+        radial-gradient(
+            ellipse 430px 145px at 52% 78%,
+            #b5cfa4 0 58%,
+            transparent 60%
+        ),
+
+        radial-gradient(
+            ellipse 400px 140px at 88% 82%,
+            #a8c696 0 58%,
+            transparent 60%
+        );
+
+}
+
+
+/* ---------------------------------------------------------
+   FARM FIELDS
+--------------------------------------------------------- */
+
+.explore-page::after {
+    content: "";
+
+    position: absolute;
+
+    left: -5%;
+    right: -5%;
+    bottom: -5px;
+
+    height: 35%;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    background:
+
+        /* field curves */
+        repeating-linear-gradient(
+            171deg,
+            transparent 0px,
+            transparent 24px,
+            rgba(46,95,48,.10) 25px,
+            rgba(46,95,48,.10) 27px
+        ),
+
+        /* field layers */
+        linear-gradient(
+            168deg,
+            #9fc38b 0%,
+            #86ae72 32%,
+            #71995f 62%,
+            #527c4d 100%
+        );
+
+    clip-path: polygon(
+        0 30%,
+        12% 23%,
+        25% 29%,
+        38% 18%,
+        52% 26%,
+        66% 15%,
+        81% 24%,
+        100% 11%,
+        100% 100%,
+        0 100%
+    );
+
+}
+
+
+/* =========================================================
+   MAKE YOUR EXISTING CONTENT STAY ABOVE BACKGROUND
+========================================================= */
+
+.explore-header,
+.book-intro,
+.book-search,
+.book-wrapper,
+main,
+header {
+    position: relative;
+    z-index: 10;
+}
+
+
+/* =========================================================
+   EXTRA FARM DETAILS USING SHADOW-LIKE GRADIENTS
+========================================================= */
+
+.explore-page {
+    background-image:
+
+        /* sunlight */
+        radial-gradient(
+            circle at 88% 12%,
+            rgba(255,255,255,.9),
+            transparent 190px
+        ),
+
+        /* left greenery */
+        radial-gradient(
+            ellipse 100px 260px at 0% 82%,
+            rgba(43,91,47,.42),
+            transparent 70%
+        ),
+
+        /* right greenery */
+        radial-gradient(
+            ellipse 120px 270px at 100% 88%,
+            rgba(49,96,48,.40),
+            transparent 70%
+        ),
+
+        /* original soft background */
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(112,139,103,.08),
+            transparent 30%
+        ),
+
+        #f7f4eb !important;
+
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================================
+   RESPONSIVE BACKGROUND
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .explore-page::before {
+        height: 40%;
+    }
+
+    .explore-page::after {
+        height: 30%;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .explore-page::before {
+        height: 36%;
+    }
+
+    .explore-page::after {
+        height: 27%;
+    }
+
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="explore-page">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="explore-header">
+
+        <div class="explore-navbar">
+
+            <a href="index.html" class="brand">
+
+                <span class="brand-icon">🌿</span>
+
+                <span class="brand-text">
+
+                    <strong>KisanAI</strong>
+
+                    <small>
+                        Smart Farming. Better Future.
+                    </small>
+
+                </span>
+
+            </a>
+
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         INTRO
+    ====================================================== -->
+
+    <section class="book-intro">
+
+        <div class="book-label">
+            🌱 KISANAI CROP INTELLIGENCE
+        </div>
+
+        <h1>
+            Explore Your <em>Crops</em>
+        </h1>
+
+        <p>
+            Open the KisanAI crop field guide and discover
+            growing conditions, soil, water requirements,
+            seasons and farming information.
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SEARCH
+    ====================================================== -->
+
+    <div class="book-search">
+
+        <span class="search-icon">🔍</span>
+
+        <input
+            type="text"
+            id="cropSearch"
+            placeholder="Search for a crop..."
+            autocomplete="off"
+        >
+
+        <button
+            class="search-button"
+            onclick="searchCrop()">
+
+            Search
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         BOOK
+    ====================================================== -->
+
+    <main class="book-wrapper">
+
+        <div class="book">
+
+
+            <!-- =================================================
+                 LEFT PAGE
+            ================================================== -->
+
+            <section class="page left-page">
+
+                <div class="contents-header">
+
+                    <span>
+                        KISANAI FIELD GUIDE
+                    </span>
+
+                    <h2>
+                        The Crop Index
+                    </h2>
+
+                    <p>
+                        A guide to crops grown across India
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="contents-list"
+                    id="contentsList">
+                </div>
+
+
+                <div class="page-number">
+                    CONTENTS
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 RIGHT PAGE
+            ================================================== -->
+
+            <section
+                class="page right-page crop-page"
+                id="cropPage">
+
+
+                <div class="crop-top">
+
+                    <div
+                        class="crop-big-icon"
+                        id="cropIcon">
+
+                        🌾
+
+                    </div>
+
+
+                    <div class="crop-title">
+
+                        <span class="small-label">
+                            CROP PROFILE
+                        </span>
+
+                        <h2 id="cropName">
+                            Rice
+                        </h2>
+
+                        <p id="cropType">
+                            Cereal
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DESCRIPTION
+                ================================================== -->
+
+                <div class="crop-about">
+
+                    <h3>
+                        About this Crop
+                    </h3>
+
+                    <p id="cropDescription">
+                        Rice is one of India's major food
+                        crops and is widely cultivated in
+                        regions with adequate rainfall and
+                        irrigation.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     MAIN DETAILS
+                ================================================== -->
+
+                <div
+                    class="crop-details"
+                    id="cropDetails">
+                </div>
+
+
+
+                <!-- =================================================
+                     EXTRA INFORMATION
+                ================================================== -->
+
+                <div
+                    class="extra-information"
+                    id="extraInformation">
+                </div>
+
+
+
+                <!-- =================================================
+                     NAVIGATION
+                ================================================== -->
+
+                <div class="book-navigation">
+
+                    <button
+                        class="book-nav-button previous"
+                        id="previousButton"
+                        onclick="previousCrop()">
+
+                        ← Previous
+
+                    </button>
+
+
+                    <span
+                        class="crop-counter"
+                        id="cropCounter">
+
+                        1 / 35
+
+                    </span>
+
+
+                    <button
+                        class="book-nav-button"
+                        id="nextButton"
+                        onclick="nextCrop()">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+
+                <div class="page-number">
+                    KISANAI • CROP GUIDE
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <div class="book-footer">
+            Tap a crop from the index to turn the page
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================================
+   CROP DATABASE
+========================================================= */
+
+const crops = [
+
+    {
+        name: "Apple",
+        type: "Fruit",
+        icon: "🍎",
+
+        description:
+            "Apple is an important temperate fruit crop requiring cool conditions and well-drained fertile soil.",
+
+        temperature: "10–25°C",
+        water: "Moderate",
+        soil: "Loamy / Well-drained",
+        ph: "5.5–7.0",
+        growingPeriod: "150–180 days",
+        season: "Winter / Spring",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Apple Scab, Powdery Mildew, Fire Blight",
+
+        waterManagement:
+            "Maintain consistent moisture during flowering and fruit development while avoiding waterlogging.",
+
+        smartTip:
+            "Regular pruning and balanced nutrition improve fruit quality and tree productivity.",
+
+        fertilizerGuide:
+            "Use balanced nitrogen, phosphorus and potassium with organic matter according to soil testing."
+    },
+
+
+    {
+        name: "Banana",
+        type: "Fruit",
+        icon: "🍌",
+
+        description:
+            "Banana is a tropical fruit crop that grows best in warm temperatures with adequate moisture and fertile soil.",
+
+        temperature: "20–35°C",
+        water: "High",
+        soil: "Rich Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "9–12 months",
+        season: "Year-round",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Panama Disease, Sigatoka, Bunchy Top",
+
+        waterManagement:
+            "Provide regular irrigation, especially during dry periods, while maintaining proper drainage.",
+
+        smartTip:
+            "Mulching helps conserve soil moisture and supports steady plant growth.",
+
+        fertilizerGuide:
+            "Banana requires good potassium nutrition along with nitrogen and phosphorus."
+    },
+
+
+    {
+        name: "Barley",
+        type: "Cereal",
+        icon: "🌾",
+
+        description:
+            "Barley is a cool-season cereal crop grown for food, animal feed and malting purposes.",
+
+        temperature: "12–25°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "120–150 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Rust, Powdery Mildew, Smut",
+
+        waterManagement:
+            "Avoid excessive irrigation and maintain adequate moisture during flowering and grain filling.",
+
+        smartTip:
+            "Timely sowing helps the crop complete its growth under favorable temperatures.",
+
+        fertilizerGuide:
+            "Apply nitrogen carefully with balanced phosphorus and potassium based on soil testing."
+    },
+
+
+    {
+        name: "Bajra",
+        type: "Millet",
+        icon: "🌾",
+
+        description:
+            "Bajra or pearl millet is a hardy cereal crop that performs well under hot and relatively dry conditions.",
+
+        temperature: "25–35°C",
+        water: "Low to Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.5",
+        growingPeriod: "75–110 days",
+        season: "Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Downy Mildew, Ergot, Rust",
+
+        waterManagement:
+            "The crop tolerates drought but benefits from irrigation during critical growth stages.",
+
+        smartTip:
+            "Use drought-tolerant varieties and avoid waterlogging.",
+
+        fertilizerGuide:
+            "Balanced nitrogen and phosphorus support strong vegetative growth and grain formation."
+    },
+
+
+    {
+        name: "Beans",
+        type: "Pulse / Vegetable",
+        icon: "🫘",
+
+        description:
+            "Beans are nutritious crops grown for their edible seeds or pods and generally require fertile, well-drained soil.",
+
+        temperature: "18–30°C",
+        water: "Moderate",
+        soil: "Fertile Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "60–100 days",
+        season: "Kharif / Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Anthracnose, Rust, Bacterial Blight",
+
+        waterManagement:
+            "Keep soil evenly moist during flowering and pod development without creating waterlogging.",
+
+        smartTip:
+            "Good air circulation helps reduce fungal disease pressure.",
+
+        fertilizerGuide:
+            "Avoid excessive nitrogen; provide phosphorus and potassium according to soil needs."
+    },
+
+
+    {
+        name: "Cabbage",
+        type: "Vegetable",
+        icon: "🥬",
+
+        description:
+            "Cabbage is a cool-season vegetable crop producing compact leafy heads under suitable temperatures.",
+
+        temperature: "15–25°C",
+        water: "Moderate",
+        soil: "Fertile Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "70–120 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Black Rot, Downy Mildew, Clubroot",
+
+        waterManagement:
+            "Maintain uniform moisture during head formation and avoid prolonged waterlogging.",
+
+        smartTip:
+            "Crop rotation helps reduce soil-borne disease problems.",
+
+        fertilizerGuide:
+            "Cabbage benefits from nitrogen during vegetative growth along with balanced phosphorus and potassium."
+    },
+
+
+    {
+        name: "Carrot",
+        type: "Vegetable",
+        icon: "🥕",
+
+        description:
+            "Carrot is a root vegetable that develops best in loose, stone-free and well-drained soil.",
+
+        temperature: "15–24°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.0",
+        growingPeriod: "70–100 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Leaf Blight, Root Rot, Powdery Mildew",
+
+        waterManagement:
+            "Maintain consistent moisture to encourage uniform root development.",
+
+        smartTip:
+            "Avoid heavy or compacted soil because it can cause misshapen roots.",
+
+        fertilizerGuide:
+            "Use moderate nitrogen with adequate phosphorus and potassium."
+    },
+
+
+    {
+        name: "Chickpea",
+        type: "Pulse",
+        icon: "🫘",
+
+        description:
+            "Chickpea is an important Rabi pulse crop valued for protein and grown mainly under cool and relatively dry conditions.",
+
+        temperature: "15–25°C",
+        water: "Low to Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–8.0",
+        growingPeriod: "100–140 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Fusarium Wilt, Ascochyta Blight, Root Rot",
+
+        waterManagement:
+            "Avoid excessive irrigation and waterlogging, especially in heavy soils.",
+
+        smartTip:
+            "Seed treatment and crop rotation can help reduce disease pressure.",
+
+        fertilizerGuide:
+            "Phosphorus is important for root development and nodulation; nitrogen requirement is comparatively low."
+    },
+
+
+    {
+        name: "Chilli",
+        type: "Vegetable / Spice",
+        icon: "🌶️",
+
+        description:
+            "Chilli is a warm-season crop cultivated for fresh and dried fruits and requires fertile, well-drained soil.",
+
+        temperature: "20–30°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.5",
+        growingPeriod: "120–180 days",
+        season: "Kharif / Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Anthracnose, Leaf Curl, Powdery Mildew",
+
+        waterManagement:
+            "Provide regular moisture during flowering and fruit development while avoiding waterlogging.",
+
+        smartTip:
+            "Good drainage and field sanitation help reduce disease problems.",
+
+        fertilizerGuide:
+            "Apply balanced nutrients with adequate potassium for fruit development."
+    },
+
+
+    {
+        name: "Cotton",
+        type: "Commercial Crop",
+        icon: "🌿",
+
+        description:
+            "Cotton is an important commercial crop requiring warm conditions and a long frost-free growing period.",
+
+        temperature: "21–30°C",
+        water: "Moderate",
+        soil: "Black Cotton Soil",
+        ph: "6.0–8.0",
+        growingPeriod: "160–210 days",
+        season: "Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Bacterial Blight, Fusarium Wilt, Alternaria Leaf Spot",
+
+        waterManagement:
+            "Avoid both prolonged drought and waterlogging, particularly during flowering and boll development.",
+
+        smartTip:
+            "Timely pest monitoring is important during flowering and boll formation.",
+
+        fertilizerGuide:
+            "Cotton requires balanced nitrogen with phosphorus and potassium for strong growth and boll development."
+    },
+
+
+    {
+        name: "Cucumber",
+        type: "Vegetable",
+        icon: "🥒",
+
+        description:
+            "Cucumber is a warm-season vegetable crop requiring good sunlight, moisture and fertile well-drained soil.",
+
+        temperature: "20–30°C",
+        water: "High",
+        soil: "Sandy Loam",
+        ph: "5.5–7.0",
+        growingPeriod: "50–70 days",
+        season: "Summer / Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Downy Mildew, Powdery Mildew, Mosaic Virus",
+
+        waterManagement:
+            "Maintain regular soil moisture during flowering and fruit development.",
+
+        smartTip:
+            "Trellising can improve air circulation and fruit quality.",
+
+        fertilizerGuide:
+            "Use balanced nutrition with sufficient potassium during fruit development."
+    },
+
+
+    {
+        name: "Groundnut",
+        type: "Oilseed",
+        icon: "🥜",
+
+        description:
+            "Groundnut is an important oilseed crop that grows well in warm climates and light, well-drained soils.",
+
+        temperature: "25–30°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.5",
+        growingPeriod: "100–130 days",
+        season: "Kharif / Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Leaf Spot, Rust, Collar Rot",
+
+        waterManagement:
+            "Provide irrigation during flowering, pegging and pod development while avoiding waterlogging.",
+
+        smartTip:
+            "Loose soil supports better peg penetration and pod development.",
+
+        fertilizerGuide:
+            "Calcium is important for pod development along with balanced phosphorus and potassium."
+    },
+
+
+    {
+        name: "Guava",
+        type: "Fruit",
+        icon: "🍐",
+
+        description:
+            "Guava is a hardy tropical and subtropical fruit crop that can tolerate a range of soil conditions.",
+
+        temperature: "20–30°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "5.5–7.5",
+        growingPeriod: "2–4 years to regular production",
+        season: "Year-round",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Wilt, Anthracnose, Fruit Rot",
+
+        waterManagement:
+            "Provide irrigation during dry periods and fruit development while avoiding standing water.",
+
+        smartTip:
+            "Pruning helps maintain canopy structure and improves fruiting.",
+
+        fertilizerGuide:
+            "Use organic manure with balanced NPK and micronutrients based on plant age."
+    },
+
+
+    {
+        name: "Lentil",
+        type: "Pulse",
+        icon: "🫘",
+
+        description:
+            "Lentil is a cool-season pulse crop grown mainly during Rabi and requires relatively dry conditions.",
+
+        temperature: "18–25°C",
+        water: "Low to Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "100–120 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Wilt, Rust, Ascochyta Blight",
+
+        waterManagement:
+            "Avoid excess irrigation and provide moisture during critical flowering stages if needed.",
+
+        smartTip:
+            "Avoid growing lentil repeatedly in the same field.",
+
+        fertilizerGuide:
+            "Phosphorus supports root development and nodulation; avoid excessive nitrogen."
+    },
+
+
+    {
+        name: "Maize",
+        type: "Cereal",
+        icon: "🌽",
+
+        description:
+            "Maize is a versatile cereal crop used for food, feed and industrial purposes. It requires good sunlight and well-drained soil.",
+
+        temperature: "18–32°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "5.5–7.5",
+        growingPeriod: "80–120 days",
+        season: "Kharif / Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Fall Armyworm, Turcicum Leaf Blight, Common Rust",
+
+        waterManagement:
+            "Avoid both drought stress and waterlogging, especially during flowering and grain filling.",
+
+        smartTip:
+            "Timely irrigation and balanced nutrition lead to higher yield and better quality.",
+
+        fertilizerGuide:
+            "Nitrogen is particularly important for vegetative growth along with balanced phosphorus and potassium."
+    },
+
+
+    {
+        name: "Mango",
+        type: "Fruit",
+        icon: "🥭",
+
+        description:
+            "Mango is an important tropical fruit crop that grows well in warm climates and deep, well-drained soils.",
+
+        temperature: "24–30°C",
+        water: "Moderate",
+        soil: "Deep Loamy",
+        ph: "5.5–7.5",
+        growingPeriod: "3–5 years to production",
+        season: "Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Powdery Mildew, Anthracnose, Dieback",
+
+        waterManagement:
+            "Young plants need regular irrigation while mature trees need careful water management around flowering.",
+
+        smartTip:
+            "Avoid excessive irrigation during flowering because it can encourage vegetative growth.",
+
+        fertilizerGuide:
+            "Apply organic manure and balanced NPK according to tree age and soil test."
+    },
+
+
+    {
+        name: "Mustard",
+        type: "Oilseed",
+        icon: "🌼",
+
+        description:
+            "Mustard is an important Rabi oilseed crop grown under cool and relatively dry conditions.",
+
+        temperature: "10–25°C",
+        water: "Moderate",
+        soil: "Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "110–150 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "White Rust, Alternaria Blight, Downy Mildew",
+
+        waterManagement:
+            "Provide irrigation at critical stages such as flowering and pod formation.",
+
+        smartTip:
+            "Timely sowing helps reduce pest and weather-related problems.",
+
+        fertilizerGuide:
+            "Sulphur is particularly important for oilseed production along with balanced NPK."
+    },
+
+
+    {
+        name: "Onion",
+        type: "Vegetable",
+        icon: "🧅",
+
+        description:
+            "Onion is a major vegetable crop requiring moderate temperatures and fertile, well-drained soil.",
+
+        temperature: "13–24°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.5",
+        growingPeriod: "100–150 days",
+        season: "Rabi / Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Purple Blotch, Downy Mildew, Basal Rot",
+
+        waterManagement:
+            "Provide frequent light irrigation during bulb formation and stop irrigation before harvest.",
+
+        smartTip:
+            "Avoid excessive nitrogen late in the season because it can delay bulb maturity.",
+
+        fertilizerGuide:
+            "Balanced nitrogen, phosphorus, potassium and sulphur support healthy bulb development."
+    },
+
+
+    {
+        name: "Orange",
+        type: "Fruit",
+        icon: "🍊",
+
+        description:
+            "Orange is a citrus fruit crop requiring warm conditions, good sunlight and well-drained soil.",
+
+        temperature: "18–30°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "5.5–7.5",
+        growingPeriod: "2–4 years to regular production",
+        season: "Winter",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Citrus Canker, Greening, Gummosis",
+
+        waterManagement:
+            "Maintain regular moisture while ensuring excellent drainage around tree roots.",
+
+        smartTip:
+            "Remove diseased branches and maintain good orchard sanitation.",
+
+        fertilizerGuide:
+            "Citrus requires balanced NPK plus micronutrients such as zinc and iron."
+    },
+
+
+    {
+        name: "Pea",
+        type: "Vegetable / Pulse",
+        icon: "🫛",
+
+        description:
+            "Pea is a cool-season crop grown for green pods or dry seeds and performs best under moderate temperatures.",
+
+        temperature: "10–24°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "60–100 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Powdery Mildew, Rust, Wilt",
+
+        waterManagement:
+            "Maintain moderate moisture during flowering and pod development.",
+
+        smartTip:
+            "Provide support to climbing varieties for better air circulation.",
+
+        fertilizerGuide:
+            "Peas generally require limited nitrogen but benefit from phosphorus and potassium."
+    },
+
+
+    {
+        name: "Pigeon Pea",
+        type: "Pulse",
+        icon: "🫘",
+
+        description:
+            "Pigeon pea is a drought-tolerant pulse crop widely cultivated under rainfed conditions.",
+
+        temperature: "20–30°C",
+        water: "Low to Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–8.0",
+        growingPeriod: "150–240 days",
+        season: "Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Wilt, Sterility Mosaic, Phytophthora Blight",
+
+        waterManagement:
+            "The crop tolerates dry periods but should not be exposed to prolonged waterlogging.",
+
+        smartTip:
+            "Use disease-resistant varieties and maintain field sanitation.",
+
+        fertilizerGuide:
+            "Phosphorus supports root growth and nodulation; nitrogen requirement is relatively low."
+    },
+
+
+    {
+        name: "Potato",
+        type: "Vegetable",
+        icon: "🥔",
+
+        description:
+            "Potato is a cool-season vegetable crop that performs best in loose, well-drained fertile soils.",
+
+        temperature: "15–20°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "5.0–6.5",
+        growingPeriod: "70–120 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Late Blight, Early Blight, Black Scurf",
+
+        waterManagement:
+            "Maintain uniform moisture during tuber formation and avoid waterlogging.",
+
+        smartTip:
+            "Earthing up protects developing tubers from sunlight and supports good yields.",
+
+        fertilizerGuide:
+            "Potato has high nutrient demand, particularly potassium, along with balanced nitrogen and phosphorus."
+    },
+
+
+    {
+        name: "Rice",
+        type: "Cereal",
+        icon: "🌾",
+
+        description:
+            "Rice is one of India's major food crops and is widely cultivated in regions with adequate rainfall and irrigation.",
+
+        temperature: "20–35°C",
+        water: "High",
+        soil: "Clayey / Loamy",
+        ph: "5.5–7.0",
+        growingPeriod: "100–150 days",
+        season: "Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Blast, Bacterial Leaf Blight, Sheath Blight",
+
+        waterManagement:
+            "Maintain adequate moisture during establishment and critical reproductive stages while avoiding unnecessary standing water.",
+
+        smartTip:
+            "Timely transplanting, weed control and balanced fertilization can improve productivity.",
+
+        fertilizerGuide:
+            "Nitrogen is important for tillering while phosphorus and potassium support roots and grain development."
+    },
+
+
+    {
+        name: "Sesame",
+        type: "Oilseed",
+        icon: "🌱",
+
+        description:
+            "Sesame is a warm-season oilseed crop that performs well in light, well-drained soils.",
+
+        temperature: "25–35°C",
+        water: "Low to Moderate",
+        soil: "Sandy Loam",
+        ph: "5.5–8.0",
+        growingPeriod: "80–120 days",
+        season: "Kharif / Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Phyllody, Leaf Spot, Root Rot",
+
+        waterManagement:
+            "Avoid waterlogging and provide irrigation during prolonged dry periods.",
+
+        smartTip:
+            "Good drainage is essential because sesame is sensitive to excess moisture.",
+
+        fertilizerGuide:
+            "Balanced nitrogen, phosphorus and potassium with adequate sulphur support oil production."
+    },
+
+
+    {
+        name: "Soybean",
+        type: "Oilseed",
+        icon: "🫘",
+
+        description:
+            "Soybean is an important oilseed and protein crop that grows well in warm climates with fertile soil.",
+
+        temperature: "20–30°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "90–130 days",
+        season: "Kharif",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Yellow Mosaic, Rust, Bacterial Pustule",
+
+        waterManagement:
+            "Maintain adequate soil moisture during flowering and pod filling and avoid waterlogging.",
+
+        smartTip:
+            "Use quality seed and appropriate rhizobium inoculation where recommended.",
+
+        fertilizerGuide:
+            "Soybean benefits from phosphorus, potassium and sulphur with appropriate micronutrients."
+    },
+
+
+    {
+        name: "Spinach",
+        type: "Leafy Vegetable",
+        icon: "🥬",
+
+        description:
+            "Spinach is a fast-growing leafy vegetable that prefers cool conditions and fertile soil.",
+
+        temperature: "15–25°C",
+        water: "Moderate",
+        soil: "Fertile Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "30–60 days",
+        season: "Rabi / Cool Season",
+        sunlight: "Full Sun / Partial Shade",
+
+        diseases:
+            "Downy Mildew, Leaf Spot, Damping Off",
+
+        waterManagement:
+            "Keep the soil evenly moist and avoid prolonged waterlogging.",
+
+        smartTip:
+            "Frequent harvesting encourages continued leaf production.",
+
+        fertilizerGuide:
+            "Nitrogen supports leafy growth, but balanced phosphorus and potassium are also required."
+    },
+
+
+    {
+        name: "Sugarcane",
+        type: "Commercial Crop",
+        icon: "🎋",
+
+        description:
+            "Sugarcane is a long-duration crop requiring warm temperatures, sufficient moisture and fertile soil.",
+
+        temperature: "20–35°C",
+        water: "High",
+        soil: "Deep Fertile Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "10–18 months",
+        season: "Year-round",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Red Rot, Smut, Wilt",
+
+        waterManagement:
+            "Provide regular irrigation during active growth while ensuring proper drainage.",
+
+        smartTip:
+            "Drip irrigation can improve water-use efficiency in suitable fields.",
+
+        fertilizerGuide:
+            "Sugarcane has high nitrogen and potassium requirements along with adequate phosphorus."
+    },
+
+
+    {
+        name: "Sunflower",
+        type: "Oilseed",
+        icon: "🌻",
+
+        description:
+            "Sunflower is an important oilseed crop known for its strong sunlight requirement and relatively short duration.",
+
+        temperature: "20–30°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "90–120 days",
+        season: "Kharif / Rabi / Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Downy Mildew, Alternaria Blight, Rust",
+
+        waterManagement:
+            "Provide adequate moisture during flowering and seed filling while avoiding excess water.",
+
+        smartTip:
+            "Avoid excessive nitrogen because it can encourage leaves instead of seed production.",
+
+        fertilizerGuide:
+            "Balanced nitrogen, phosphorus, potassium and sulphur support seed and oil production."
+    },
+
+
+    {
+        name: "Tomato",
+        type: "Vegetable",
+        icon: "🍅",
+
+        description:
+            "Tomato is a popular vegetable crop requiring warm conditions, good sunlight and fertile well-drained soil.",
+
+        temperature: "18–30°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.0",
+        growingPeriod: "90–150 days",
+        season: "Kharif / Rabi / Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Early Blight, Late Blight, Bacterial Wilt",
+
+        waterManagement:
+            "Maintain uniform moisture and avoid wetting foliage excessively.",
+
+        smartTip:
+            "Staking or trellising can improve fruit quality and air circulation.",
+
+        fertilizerGuide:
+            "Balanced nitrogen is needed early, while potassium becomes especially important during fruit development."
+    },
+
+
+    {
+        name: "Turmeric",
+        type: "Spice",
+        icon: "🌿",
+
+        description:
+            "Turmeric is a warm-season rhizome crop requiring humid conditions, fertile soil and adequate moisture.",
+
+        temperature: "20–35°C",
+        water: "High",
+        soil: "Sandy Loam / Loamy",
+        ph: "5.5–7.5",
+        growingPeriod: "7–9 months",
+        season: "Kharif",
+        sunlight: "Partial Shade / Full Sun",
+
+        diseases:
+            "Rhizome Rot, Leaf Spot, Leaf Blotch",
+
+        waterManagement:
+            "Maintain adequate moisture throughout vegetative growth and provide good drainage.",
+
+        smartTip:
+            "Mulching helps conserve moisture and suppress weeds.",
+
+        fertilizerGuide:
+            "Apply organic manure and balanced NPK with adequate potassium for rhizome development."
+    },
+
+
+    {
+        name: "Watermelon",
+        type: "Fruit",
+        icon: "🍉",
+
+        description:
+            "Watermelon is a warm-season fruit crop requiring plenty of sunlight, moisture and sandy well-drained soil.",
+
+        temperature: "22–35°C",
+        water: "High",
+        soil: "Sandy Loam",
+        ph: "6.0–7.5",
+        growingPeriod: "80–110 days",
+        season: "Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Powdery Mildew, Downy Mildew, Fusarium Wilt",
+
+        waterManagement:
+            "Provide regular irrigation during fruit development and reduce irrigation close to maturity.",
+
+        smartTip:
+            "Avoid waterlogging and excessive irrigation near harvest for better sweetness.",
+
+        fertilizerGuide:
+            "Balanced nitrogen is important early, while potassium supports fruit size and quality."
+    },
+
+
+    {
+        name: "Wheat",
+        type: "Cereal",
+        icon: "🌾",
+
+        description:
+            "Wheat is a major Rabi crop grown mainly during cooler months and is widely cultivated across northern and central India.",
+
+        temperature: "10–25°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "120–150 days",
+        season: "Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Yellow Rust, Brown Rust, Powdery Mildew",
+
+        waterManagement:
+            "Critical irrigation stages include crown root initiation, flowering and grain filling.",
+
+        smartTip:
+            "Timely sowing and irrigation at critical growth stages can significantly improve yield.",
+
+        fertilizerGuide:
+            "Nitrogen is important for tillering and grain formation along with balanced phosphorus and potassium."
+    },
+
+
+    {
+        name: "Black Gram",
+        type: "Pulse",
+        icon: "🫘",
+
+        description:
+            "Black gram is a short-duration pulse crop suited to warm conditions and well-drained soils.",
+
+        temperature: "25–35°C",
+        water: "Moderate",
+        soil: "Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "70–100 days",
+        season: "Kharif / Rabi",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Yellow Mosaic, Powdery Mildew, Cercospora Leaf Spot",
+
+        waterManagement:
+            "Provide moisture during flowering and pod development but avoid waterlogging.",
+
+        smartTip:
+            "Use clean seed and monitor crops regularly for yellow mosaic virus vectors.",
+
+        fertilizerGuide:
+            "Phosphorus and potassium support root growth and pod development; avoid excessive nitrogen."
+    },
+
+
+    {
+        name: "Green Gram",
+        type: "Pulse",
+        icon: "🫘",
+
+        description:
+            "Green gram or mung bean is a short-duration pulse crop valued for its protein-rich seeds.",
+
+        temperature: "25–35°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "6.0–7.5",
+        growingPeriod: "60–90 days",
+        season: "Kharif / Rabi / Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Yellow Mosaic, Powdery Mildew, Cercospora Leaf Spot",
+
+        waterManagement:
+            "Maintain moderate moisture during flowering and pod filling and avoid waterlogging.",
+
+        smartTip:
+            "Its short duration makes it useful in crop rotations and multiple-cropping systems.",
+
+        fertilizerGuide:
+            "Use phosphorus and potassium based on soil testing and appropriate seed inoculation."
+    },
+
+
+    {
+        name: "Papaya",
+        type: "Fruit",
+        icon: "🍈",
+
+        description:
+            "Papaya is a fast-growing tropical fruit crop requiring warm temperatures, sunlight and well-drained soil.",
+
+        temperature: "21–33°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "6.0–7.0",
+        growingPeriod: "8–12 months",
+        season: "Year-round",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Papaya Ring Spot, Root Rot, Powdery Mildew",
+
+        waterManagement:
+            "Provide regular moisture but ensure excellent drainage around the root zone.",
+
+        smartTip:
+            "Avoid planting in fields where water accumulates.",
+
+        fertilizerGuide:
+            "Regular balanced fertilization with sufficient potassium supports fruit production."
+    },
+
+
+    {
+        name: "Pomegranate",
+        type: "Fruit",
+        icon: "🍎",
+
+        description:
+            "Pomegranate is a drought-tolerant fruit crop that performs well in warm and relatively dry climates.",
+
+        temperature: "25–35°C",
+        water: "Moderate",
+        soil: "Well-drained Loamy",
+        ph: "5.5–7.5",
+        growingPeriod: "2–3 years to production",
+        season: "Year-round",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Bacterial Blight, Fruit Rot, Wilt",
+
+        waterManagement:
+            "Use controlled irrigation and avoid excessive moisture near the roots.",
+
+        smartTip:
+            "Proper pruning and canopy management improve fruit size and quality.",
+
+        fertilizerGuide:
+            "Apply balanced NPK with organic manure and micronutrients according to soil analysis."
+    },
+
+
+    {
+        name: "Ginger",
+        type: "Spice",
+        icon: "🌿",
+
+        description:
+            "Ginger is a warm and humid season rhizome crop requiring fertile soil and good drainage.",
+
+        temperature: "20–30°C",
+        water: "High",
+        soil: "Sandy Loam",
+        ph: "5.5–6.5",
+        growingPeriod: "7–9 months",
+        season: "Kharif",
+        sunlight: "Partial Shade / Full Sun",
+
+        diseases:
+            "Soft Rot, Bacterial Wilt, Leaf Spot",
+
+        waterManagement:
+            "Maintain soil moisture while ensuring drainage to prevent rhizome rot.",
+
+        smartTip:
+            "Mulching helps retain moisture and maintain favorable soil conditions.",
+
+        fertilizerGuide:
+            "Organic manure and balanced NPK with sufficient potassium support rhizome development."
+    },
+
+
+    {
+        name: "Okra",
+        type: "Vegetable",
+        icon: "🌱",
+
+        description:
+            "Okra or lady's finger is a warm-season vegetable crop that grows well in fertile, well-drained soil.",
+
+        temperature: "24–32°C",
+        water: "Moderate",
+        soil: "Loamy",
+        ph: "6.0–7.5",
+        growingPeriod: "60–100 days",
+        season: "Kharif / Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Yellow Vein Mosaic, Powdery Mildew, Wilt",
+
+        waterManagement:
+            "Maintain regular moisture during flowering and pod production.",
+
+        smartTip:
+            "Frequent harvesting encourages continued pod production.",
+
+        fertilizerGuide:
+            "Balanced nitrogen supports vegetative growth while phosphorus and potassium support flowering and pods."
+    },
+
+
+    {
+        name: "Brinjal",
+        type: "Vegetable",
+        icon: "🍆",
+
+        description:
+            "Brinjal or eggplant is a warm-season vegetable crop grown in fertile, well-drained soils.",
+
+        temperature: "22–30°C",
+        water: "Moderate",
+        soil: "Sandy Loam",
+        ph: "5.5–7.0",
+        growingPeriod: "120–180 days",
+        season: "Kharif / Rabi / Summer",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Bacterial Wilt, Phomopsis Blight, Little Leaf",
+
+        waterManagement:
+            "Provide consistent moisture during flowering and fruit development while avoiding waterlogging.",
+
+        smartTip:
+            "Remove diseased plants quickly to reduce spread in the field.",
+
+        fertilizerGuide:
+            "Use balanced NPK with adequate potassium during fruit development."
+    },
+
+
+    {
+        name: "Coconut",
+        type: "Plantation Crop",
+        icon: "🥥",
+
+        description:
+            "Coconut is a tropical plantation crop requiring warm temperatures, moisture and well-drained soils.",
+
+        temperature: "20–32°C",
+        water: "High",
+        soil: "Sandy Loam",
+        ph: "5.5–8.0",
+        growingPeriod: "5–7 years to production",
+        season: "Year-round",
+        sunlight: "Full Sun",
+
+        diseases:
+            "Bud Rot, Stem Bleeding, Leaf Rot",
+
+        waterManagement:
+            "Regular irrigation is useful during dry periods, especially for young palms.",
+
+        smartTip:
+            "Mulching around the basin helps conserve moisture.",
+
+        fertilizerGuide:
+            "Coconut responds well to potassium along with nitrogen, phosphorus and organic manure."
+    },
+
+
+    {
+        name: "Coffee",
+        type: "Plantation Crop",
+        icon: "☕",
+
+        description:
+            "Coffee is a plantation crop generally grown in warm highland areas with adequate rainfall and partial shade.",
+
+        temperature: "18–28°C",
+        water: "Moderate to High",
+        soil: "Deep Loamy",
+        ph: "5.5–6.5",
+        growingPeriod: "3–4 years to production",
+        season: "Year-round",
+        sunlight: "Partial Shade",
+
+        diseases:
+            "Coffee Leaf Rust, Berry Disease, Root Rot",
+
+        waterManagement:
+            "Maintain adequate moisture during flowering and berry development with good drainage.",
+
+        smartTip:
+            "Shade management and good canopy ventilation can improve plant health.",
+
+        fertilizerGuide:
+            "Balanced nitrogen, phosphorus and potassium are important, with micronutrients as required."
+    },
+
+
+    {
+        name: "Tea",
+        type: "Plantation Crop",
+        icon: "🍃",
+
+        description:
+            "Tea is a perennial plantation crop that prefers warm, humid conditions and acidic well-drained soils.",
+
+        temperature: "18–30°C",
+        water: "High",
+        soil: "Acidic Loamy",
+        ph: "4.5–5.5",
+        growingPeriod: "3–5 years to commercial harvest",
+        season: "Year-round",
+        sunlight: "Partial Shade",
+
+        diseases:
+            "Blister Blight, Root Rot, Red Rust",
+
+        waterManagement:
+            "Tea needs consistent moisture and benefits from well-distributed rainfall or irrigation.",
+
+        smartTip:
+            "Regular pruning and plucking maintain productive young shoots.",
+
+        fertilizerGuide:
+            "Tea requires regular nitrogen along with phosphorus, potassium and micronutrients."
+    }
+
+];
+
+
+/* =========================================================
+   SORT CROPS
+========================================================= */
+
+crops.sort((a, b) =>
+    a.name.localeCompare(b.name)
+);
+
+
+/* =========================================================
+   CURRENT CROP
+========================================================= */
+
+let currentCrop = 0;
+
+
+/* =========================================================
+   CREATE CONTENTS
+========================================================= */
+
+function createContents() {
+
+    const contents =
+        document.getElementById("contentsList");
+
+    contents.innerHTML = "";
+
+    let currentLetter = "";
+
+    crops.forEach((crop, index) => {
+
+        const letter =
+            crop.name.charAt(0).toUpperCase();
+
+
+        if (letter !== currentLetter) {
+
+            currentLetter = letter;
+
+            const heading =
+                document.createElement("div");
+
+            heading.className =
+                "contents-letter";
+
+            heading.textContent =
+                currentLetter;
+
+            contents.appendChild(heading);
+        }
+
+
+        const button =
+            document.createElement("button");
+
+        button.className =
+            "crop-link";
+
+
+        button.innerHTML = `
+
+            <span class="crop-emoji">
+                ${crop.icon}
+            </span>
+
+            <span class="crop-name">
+                ${crop.name}
+            </span>
+
+            <span class="crop-page">
+                ${String(index + 1).padStart(2, "0")}
+            </span>
+
+        `;
+
+
+        button.onclick = () => {
+
+            openCrop(index);
+
+        };
+
+
+        contents.appendChild(button);
+
+    });
+}
+
+
+/* =========================================================
+   SHOW CROP
+========================================================= */
+
+function showCrop(index, direction = "next") {
+
+    if (index < 0 || index >= crops.length) {
+        return;
+    }
+
+
+    const page =
+        document.getElementById("cropPage");
+
+
+    /* Remove old animation */
+
+    page.classList.remove(
+        "page-turn",
+        "page-turn-back"
+    );
+
+
+    /* Force browser to restart animation */
+
+    void page.offsetWidth;
+
+
+    /* Add correct flip */
+
+    if (direction === "next") {
+
+        page.classList.add("page-turn");
+
+    } else {
+
+        page.classList.add("page-turn-back");
+
+    }
+
+
+    /*
+       Update the crop halfway through
+       the page-turn so it feels like
+       a new physical page.
+    */
+
+    setTimeout(() => {
+
+        currentCrop = index;
+
+        const crop = crops[index];
+
+
+        /* ================================================
+           BASIC INFORMATION
+        ================================================= */
+
+        document.getElementById("cropIcon")
+            .textContent = crop.icon;
+
+
+        document.getElementById("cropName")
+            .textContent = crop.name;
+
+
+        document.getElementById("cropType")
+            .textContent = crop.type;
+
+
+        document.getElementById("cropDescription")
+            .textContent = crop.description;
+
+
+        /* ================================================
+           DETAILS
+        ================================================= */
+
+        document.getElementById("cropDetails")
+            .innerHTML = `
+
+                <div class="detail-box">
+
+                    <span>
+                        🌡 Temperature
+                    </span>
+
+                    <strong>
+                        ${crop.temperature}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>
+                        💧 Water Requirement
+                    </span>
+
+                    <strong>
+                        ${crop.water}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>
+                        🌱 Soil
+                    </span>
+
+                    <strong>
+                        ${crop.soil}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>
+                        🧪 Soil pH
+                    </span>
+
+                    <strong>
+                        ${crop.ph}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>
+                        ⏱ Growing Period
+                    </span>
+
+                    <strong>
+                        ${crop.growingPeriod}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>
+                        📅 Season
+                    </span>
+
+                    <strong>
+                        ${crop.season}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-box">
+
+                    <span>
+                        ☀️ Sunlight
+                    </span>
+
+                    <strong>
+                        ${crop.sunlight}
+                    </strong>
+
+                </div>
+
+            `;
+
+
+        /* ================================================
+           EXTRA INFORMATION
+        ================================================= */
+
+        document.getElementById("extraInformation")
+            .innerHTML = `
+
+                <div class="info-card">
+
+                    <h4>
+                        🦠 Common Diseases
+                    </h4>
+
+                    <p>
+                        ${crop.diseases}
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h4>
+                        💧 Water Management
+                    </h4>
+
+                    <p>
+                        ${crop.waterManagement}
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h4>
+                        💡 Smart Tip
+                    </h4>
+
+                    <p>
+                        ${crop.smartTip}
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h4>
+                        🌱 Fertilizer Guide
+                    </h4>
+
+                    <p>
+                        ${crop.fertilizerGuide}
+                    </p>
+
+                </div>
+
+            `;
+
+
+        /* ================================================
+           COUNTER
+        ================================================= */
+
+        document.getElementById("cropCounter")
+            .textContent =
+            `${index + 1} / ${crops.length}`;
+
+
+        /* ================================================
+           BUTTONS
+        ================================================= */
+
+        document.getElementById("previousButton")
+            .disabled =
+            index === 0;
+
+
+        document.getElementById("nextButton")
+            .disabled =
+            index === crops.length - 1;
+
+
+    }, 360);
+
+
+    /* ================================================
+       REMOVE ANIMATION
+    ================================================= */
+
+    setTimeout(() => {
+
+        page.classList.remove(
+            "page-turn",
+            "page-turn-back"
+        );
+
+    }, 800);
+
+}
+
+
+/* =========================================================
+   OPEN CROP FROM INDEX
+========================================================= */
+
+function openCrop(index) {
+
+    const direction =
+        index >= currentCrop
+            ? "next"
+            : "previous";
+
+
+    showCrop(
+        index,
+        direction
+    );
+
+}
+
+
+/* =========================================================
+   NEXT CROP
+========================================================= */
+
+function nextCrop() {
+
+    if (
+        currentCrop >=
+        crops.length - 1
+    ) {
+        return;
+    }
+
+
+    showCrop(
+        currentCrop + 1,
+        "next"
+    );
+
+}
+
+
+/* =========================================================
+   PREVIOUS CROP
+========================================================= */
+
+function previousCrop() {
+
+    if (currentCrop <= 0) {
+        return;
+    }
+
+
+    showCrop(
+        currentCrop - 1,
+        "previous"
+    );
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchCrop() {
+
+    const input =
+        document
+            .getElementById("cropSearch")
+            .value
+            .trim()
+            .toLowerCase();
+
+
+    if (!input) {
+        return;
+    }
+
+
+    const index =
+        crops.findIndex(crop =>
+            crop.name
+                .toLowerCase()
+                .includes(input)
+        );
+
+
+    if (index !== -1) {
+
+        openCrop(index);
+
+    } else {
+
+        alert(
+            "Crop not found. Try another crop name."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ENTER KEY SEARCH
+========================================================= */
+
+document
+    .getElementById("cropSearch")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                searchCrop();
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+createContents();
+
+showCrop(0, "next");
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KisanAI | Crop Disease Guide</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#244b35;
+    --green-dark:#193827;
+    --green-soft:#58735c;
+    --sage:#dfe9dc;
+    --cream:#f8f7f1;
+    --cream-light:#fcfbf7;
+    --paper:#faf9f3;
+    --text:#4e5b50;
+    --muted:#858b83;
+    --line:#dfe4db;
+    --white:#fffefa;
+    --shadow:0 25px 65px rgba(43,61,45,.13);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    color:var(--text);
+    background:#fff;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+    height:110px;
+    border-bottom:1px solid #e8e9e5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+    background:#faf9f5;
+}
+
+.logo-area{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-leaf{
+    font-size:36px;
+    line-height:1;
+    transform:rotate(-8deg);
+}
+
+.logo-text h1{
+    font-family:"Playfair Display",serif;
+    font-size:27px;
+    color:#183b29;
+    line-height:1;
+    letter-spacing:-1px;
+}
+
+.logo-text p{
+    font-size:11px;
+    letter-spacing:.3px;
+    color:#7c817a;
+    margin-top:5px;
+}
+
+.back-home{
+    text-decoration:none;
+    color:#294a34;
+    font-size:15px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.back-home:hover{
+    transform:translateX(-4px);
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:55px 20px 45px;
+    background:#fff;
+}
+
+.hero-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#e9f1e5;
+    color:#4d6552;
+    padding:10px 21px;
+    border-radius:40px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.4px;
+    margin-bottom:27px;
+}
+
+.hero h2{
+    font-family:"Playfair Display",serif;
+    font-size:60px;
+    line-height:1.05;
+    letter-spacing:-2.8px;
+    color:#17482d;
+    font-weight:600;
+    margin-bottom:16px;
+}
+
+.hero h2 span{
+    color:#70866e;
+}
+
+.hero-description{
+    max-width:760px;
+    margin:auto;
+    font-size:16px;
+    line-height:1.7;
+    color:#747c75;
+}
+
+/* SEARCH */
+
+.search-wrapper{
+    width:min(880px,90%);
+    margin:0 auto 48px;
+    height:68px;
+    border:1px solid #dce2d9;
+    border-radius:17px;
+    background:#fffefa;
+    display:flex;
+    align-items:center;
+    padding:7px 8px 7px 23px;
+    box-shadow:0 14px 35px rgba(45,66,47,.06);
+}
+
+.search-icon{
+    font-size:25px;
+    margin-right:17px;
+}
+
+.search-wrapper input{
+    flex:1;
+    height:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-family:"DM Sans",sans-serif;
+    font-size:15px;
+    color:#455448;
+}
+
+.search-wrapper input::placeholder{
+    color:#8a908b;
+}
+
+.search-btn{
+    height:52px;
+    border:none;
+    border-radius:13px;
+    background:#2d633d;
+    color:white;
+    padding:0 27px;
+    font-family:"DM Sans",sans-serif;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.search-btn:hover{
+    background:#214d2e;
+    transform:translateY(-1px);
+}
+
+/* GUIDE */
+
+.guide-area{
+    position:relative;
+    padding:0 4% 80px;
+    background:
+        radial-gradient(
+            ellipse at left bottom,
+            #dbead4 0%,
+            transparent 26%
+        ),
+        radial-gradient(
+            ellipse at right bottom,
+            #e1edda 0%,
+            transparent 25%
+        ),
+        #f7f8f4;
+}
+
+/* BOOK */
+
+.book{
+    position:relative;
+    width:min(1410px,96%);
+    min-height:760px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:#f9f8f2;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+/* LEFT */
+
+.left-page{
+    position:relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.8),
+            rgba(248,248,240,.95)
+        );
+    padding:55px 55px 48px;
+    border-right:1px solid #e3e4de;
+    overflow:hidden;
+}
+
+.left-page::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:-2px;
+    width:18px;
+    height:100%;
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(60,70,60,.08),
+            transparent
+        );
+    pointer-events:none;
+}
+
+.guide-label{
+    text-align:center;
+    color:#55705a;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.index-title{
+    text-align:center;
+    font-family:"Playfair Display",serif;
+    font-size:36px;
+    color:#244d34;
+    margin-bottom:8px;
+}
+
+.index-subtitle{
+    text-align:center;
+    font-size:12px;
+    color:#7d837d;
+    margin-bottom:30px;
+}
+
+/* INDEX */
+
+.crop-index{
+    height:560px;
+    overflow-y:auto;
+    padding-right:12px;
+}
+
+.crop-index::-webkit-scrollbar{
+    width:5px;
+}
+
+.crop-index::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.crop-index::-webkit-scrollbar-thumb{
+    background:#c6d4c2;
+    border-radius:10px;
+}
+
+.letter-section{
+    margin-bottom:18px;
+}
+
+.letter{
+    font-family:"Playfair Display",serif;
+    color:#718a70;
+    font-size:21px;
+    margin-bottom:7px;
+}
+
+.crop-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:30px;
+}
+
+.crop-item{
+    display:flex;
+    align-items:center;
+    min-height:42px;
+    border-bottom:1px dotted #d8ddd5;
+    cursor:pointer;
+    transition:.2s;
+    padding:3px 7px;
+}
+
+.crop-item:hover{
+    background:#eef3ea;
+    border-radius:6px;
+}
+
+.crop-item.active{
+    background:#e6eee2;
+    border-radius:6px;
+}
+
+.crop-emoji{
+    width:26px;
+    font-size:18px;
+}
+
+.crop-name{
+    flex:1;
+    font-size:13px;
+    color:#59645b;
+}
+
+.crop-number{
+    font-size:10px;
+    color:#9aa099;
+}
+
+/* RIGHT */
+
+.right-page{
+    position:relative;
+    background:
+        linear-gradient(
+            90deg,
+            #f8f8f2,
+            #fcfbf6 10%,
+            #faf9f3
+        );
+    padding:52px 55px;
+    perspective:1800px;
+    overflow:hidden;
+}
+
+.right-page::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:18px;
+    height:100%;
+    background:
+        linear-gradient(
+            to right,
+            rgba(60,70,60,.12),
+            transparent
+        );
+    pointer-events:none;
+}
+
+/* PROFILE */
+
+.profile{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+.profile-top{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    padding-bottom:25px;
+    border-bottom:1px solid #dedfd8;
+}
+
+.crop-icon-large{
+    width:108px;
+    height:108px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#edf4e9;
+    border:1px solid #dbe5d6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:57px;
+    box-shadow:inset 0 0 20px rgba(73,100,73,.04);
+}
+
+.profile-kicker{
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.6px;
+    color:#7c887c;
+    margin-bottom:12px;
+}
+
+.profile-name{
+    font-family:"Playfair Display",serif;
+    color:#285139;
+    font-size:40px;
+    line-height:1;
+    margin-bottom:7px;
+}
+
+.profile-type{
+    color:#858b84;
+    font-size:13px;
+}
+
+/* ABOUT */
+
+.about{
+    padding-top:23px;
+}
+
+.about h3{
+    font-family:"Playfair Display",serif;
+    color:#315c3c;
+    font-size:23px;
+    margin-bottom:9px;
+}
+
+.about p{
+    font-size:13px;
+    line-height:1.6;
+    color:#7b817b;
+    max-width:650px;
+}
+
+/* DISEASE */
+
+.disease-section{
+    margin-top:20px;
+    overflow-y:auto;
+    max-height:475px;
+    padding-right:7px;
+}
+
+.disease-section::-webkit-scrollbar{
+    width:5px;
+}
+
+.disease-section::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.disease-section::-webkit-scrollbar-thumb{
+    background:#c6d4c2;
+    border-radius:10px;
+}
+
+.disease-section h3{
+    font-family:"Playfair Display",serif;
+    color:#315c3c;
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.disease-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.disease-card{
+    background:#f5f7f1;
+    border:1px solid #dfe4dc;
+    border-radius:11px;
+    padding:12px;
+    transition:.2s;
+}
+
+.disease-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 7px 20px rgba(45,65,47,.07);
+}
+
+.disease-name{
+    color:#31583c;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.disease-field{
+    margin-bottom:7px;
+}
+
+.disease-field strong{
+    display:block;
+    color:#506953;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:2px;
+}
+
+.disease-field span{
+    display:block;
+    font-size:10px;
+    color:#7c837b;
+    line-height:1.45;
+}
+
+.action{
+    margin-top:9px;
+    background:#edf3e8;
+    border-left:3px solid #71906f;
+    padding:8px 9px;
+    border-radius:6px;
+    font-size:10px;
+    line-height:1.45;
+    color:#617261;
+}
+
+.action strong{
+    color:#486049;
+}
+
+/* BOTTOM */
+
+.profile-bottom{
+    margin-top:auto;
+    padding-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.page-number{
+    font-family:"Playfair Display",serif;
+    color:#879187;
+    font-size:14px;
+}
+
+.next-btn{
+    border:none;
+    background:#315f3d;
+    color:white;
+    border-radius:9px;
+    padding:11px 19px;
+    font-family:"DM Sans",sans-serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.next-btn:hover{
+    background:#204b2d;
+    transform:translateX(4px);
+}
+/* =========================================================
+   FLIP — FIXED
+   IMPORTANT:
+   The flip layer must stay hidden when the page is not flipping,
+   otherwise it covers the crop disease information.
+========================================================= */
+
+.flip-layer{
+    position:absolute;
+    z-index:20;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    transform-origin:left center;
+    transform-style:preserve-3d;
+
+    pointer-events:none;
+
+    /* FIX: do not cover profile when idle */
+    visibility:hidden;
+    opacity:0;
+}
+
+.flip-layer.flipping{
+    visibility:visible;
+    opacity:1;
+
+    animation:pageFlip .85s cubic-bezier(.65,.05,.35,1);
+}
+
+@keyframes pageFlip{
+
+    0%{
+        transform:rotateY(0deg);
+    }
+
+    45%{
+        transform:rotateY(-92deg);
+    }
+
+    100%{
+        transform:rotateY(-180deg);
+    }
+
+}
+
+.flip-front,
+.flip-back{
+    position:absolute;
+    inset:0;
+
+    backface-visibility:hidden;
+
+    background:#faf9f3;
+}
+
+.flip-front{
+    box-shadow:12px 0 35px rgba(50,60,48,.12);
+}
+
+.flip-back{
+    transform:rotateY(180deg);
+
+    box-shadow:-12px 0 35px rgba(50,60,48,.10);
+}
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .hero h2{
+        font-size:50px;
+    }
+
+    .book{
+        width:96%;
+    }
+
+    .left-page,
+    .right-page{
+        padding:42px 32px;
+    }
+
+    .profile-name{
+        font-size:36px;
+    }
+
+    .crop-icon-large{
+        width:95px;
+        height:95px;
+        font-size:50px;
+    }
+
+}
+
+@media(max-width:850px){
+
+    header{
+        height:90px;
+        padding:0 5%;
+    }
+
+    .logo-text h1{
+        font-size:23px;
+    }
+
+    .back-home{
+        font-size:13px;
+    }
+
+    .hero{
+        padding-top:45px;
+    }
+
+    .hero h2{
+        font-size:42px;
+        letter-spacing:-1.8px;
+    }
+
+    .hero-description{
+        font-size:14px;
+    }
+
+    .book{
+        grid-template-columns:1fr;
+    }
+
+    .left-page{
+        border-right:none;
+        border-bottom:1px solid #ddd;
+    }
+
+    .right-page{
+        min-height:760px;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero h2{
+        font-size:34px;
+    }
+
+    .hero-pill{
+        font-size:10px;
+    }
+
+    .search-wrapper{
+        height:60px;
+        padding-left:14px;
+    }
+
+    .search-icon{
+        font-size:20px;
+        margin-right:9px;
+    }
+
+    .search-btn{
+        height:46px;
+        padding:0 15px;
+    }
+
+    .left-page,
+    .right-page{
+        padding:30px 20px;
+    }
+
+    .index-title{
+        font-size:31px;
+    }
+
+    .crop-grid{
+        grid-template-columns:1fr;
+    }
+
+    .profile-top{
+        gap:15px;
+    }
+
+    .crop-icon-large{
+        width:82px;
+        height:82px;
+        font-size:43px;
+    }
+
+    .profile-name{
+        font-size:32px;
+    }
+
+    .disease-list{
+        grid-template-columns:1fr;
+    }
+
+}
+* =========================================================
+   RESPONSIVE BACKGROUND
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .explore-page::before {
+        height: 40%;
+    }
+
+    .explore-page::after {
+        height: 30%;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .explore-page::before {
+        height: 36%;
+    }
+
+    .explore-page::after {
+        height: 27%;
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo-area">
+
+        <div class="logo-leaf">🌿</div>
+
+        <div class="logo-text">
+            <h1>KisanAI</h1>
+            <p>Smart Farming. Better Future.</p>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-home">
+        ← Back to Home
+    </a>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-pill">
+        🌱 KISANAI CROP INTELLIGENCE
+    </div>
+
+    <h2>
+        Crop Disease <span>Guide</span>
+    </h2>
+
+    <p class="hero-description">
+        Explore common crop diseases, symptoms, causes, prevention methods and practical farming actions for crops grown across India.
+    </p>
+
+</section>
+
+
+<div class="search-wrapper">
+
+    <span class="search-icon">🔍</span>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search for a crop..."
+    >
+
+    <button class="search-btn" onclick="searchCrop()">
+        Search
+    </button>
+
+</div>
+
+
+<section class="guide-area">
+
+    <div class="book">
+
+        <div class="left-page">
+
+            <div class="guide-label">
+                KISANAI FIELD GUIDE
+            </div>
+
+            <h2 class="index-title">
+                The Crop Index
+            </h2>
+
+            <p class="index-subtitle">
+                A guide to crops grown across India
+            </p>
+
+            <div class="crop-index" id="cropIndex"></div>
+
+        </div>
+
+
+        <div class="right-page">
+
+            <div class="profile" id="profile"></div>
+
+            <div class="flip-layer" id="flipLayer">
+
+                <div class="flip-front"></div>
+
+                <div class="flip-back"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   42 CROPS
+========================================================= */
+
+const crops = [
+
+{
+name:"Apple",
+icon:"🍎",
+type:"Fruit",
+about:"Apple is an important temperate fruit crop requiring cool conditions and well-drained fertile soil.",
+diseases:[
+{
+name:"Apple Scab",
+symptoms:"Olive-green to dark spots appear on young leaves and fruit surfaces.",
+cause:"Caused by the fungus Venturia inaequalis. Wet and humid conditions favor infection.",
+prevention:"Use resistant varieties, remove fallen infected leaves and maintain good orchard airflow.",
+action:"Remove infected leaves and fruit, prune dense branches and keep the orchard floor clean."
+},
+{
+name:"Fire Blight",
+symptoms:"Flowers, shoots and young branches turn brown or black and look scorched.",
+cause:"Caused by the bacterium Erwinia amylovora.",
+prevention:"Use healthy planting material, avoid excessive nitrogen and disinfect pruning tools.",
+action:"Prune infected branches well below visible symptoms and disinfect tools after cutting."
+}
+]
+},
+
+{
+name:"Bajra",
+icon:"🌾",
+type:"Cereal",
+about:"Bajra is a hardy millet crop well suited to dry regions and light soils.",
+diseases:[
+{
+name:"Downy Mildew",
+symptoms:"Yellow streaks appear on leaves and white fungal growth may develop underneath.",
+cause:"Caused by the oomycete Sclerospora graminicola, especially under humid conditions.",
+prevention:"Use resistant varieties, healthy seed and avoid excessive moisture.",
+action:"Remove severely infected plants and use resistant seed for the next crop."
+},
+{
+name:"Ergot",
+symptoms:"Sticky honeydew appears on flowering heads and dark fungal structures develop later.",
+cause:"Caused by the fungus Claviceps fusiformis.",
+prevention:"Use clean seed, timely sowing and resistant varieties where available.",
+action:"Remove infected earheads and maintain clean seed before the next planting."
+}
+]
+},
+
+{
+name:"Banana",
+icon:"🍌",
+type:"Fruit",
+about:"Banana needs warm weather, fertile soil and regular moisture for healthy growth.",
+diseases:[
+{
+name:"Panama Disease",
+symptoms:"Older leaves turn yellow, wilt and eventually collapse.",
+cause:"Caused by Fusarium fungi living in soil and entering through roots.",
+prevention:"Use disease-free planting material and resistant varieties.",
+action:"Remove severely affected plants and avoid moving contaminated soil to clean fields."
+},
+{
+name:"Sigatoka Leaf Spot",
+symptoms:"Yellow or brown streaks and spots develop on banana leaves.",
+cause:"Caused by fungal pathogens that spread rapidly in warm, humid weather.",
+prevention:"Maintain spacing, remove severely infected leaves and improve air circulation.",
+action:"Remove badly infected leaves and keep the plantation clean and well ventilated."
+}
+]
+},
+
+{
+name:"Barley",
+icon:"🌾",
+type:"Cereal",
+about:"Barley is a cool-season cereal crop grown for food, feed and malting.",
+diseases:[
+{
+name:"Loose Smut",
+symptoms:"Grain heads are replaced by masses of dark powdery spores.",
+cause:"Caused by a seed-borne smut fungus.",
+prevention:"Use certified seed and treat seed before sowing.",
+action:"Use treated seed and remove smutted heads before spores spread."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White powder-like fungal patches appear on leaves and stems.",
+cause:"Caused by a fungal pathogen favored by cool, humid conditions.",
+prevention:"Use resistant varieties and avoid overly dense planting.",
+action:"Improve spacing and monitor early symptoms so infection does not spread."
+}
+]
+},
+
+{
+name:"Beans",
+icon:"🫘",
+type:"Pulse / Vegetable",
+about:"Beans grow well in fertile, well-drained soils with moderate moisture.",
+diseases:[
+{
+name:"Bean Rust",
+symptoms:"Small brown, reddish or orange pustules appear on leaves.",
+cause:"Caused by rust fungi that spread through spores.",
+prevention:"Use resistant varieties, healthy seed and avoid prolonged leaf wetness.",
+action:"Remove heavily infected leaves and avoid overhead irrigation."
+},
+{
+name:"Anthracnose",
+symptoms:"Dark sunken lesions occur on pods, stems and leaves.",
+cause:"Caused by Colletotrichum fungi, commonly spread through infected seed and plant debris.",
+prevention:"Use certified seed and practice crop rotation.",
+action:"Remove infected plant material and do not save seed from diseased plants."
+}
+]
+},
+
+{
+name:"Black Gram",
+icon:"🫘",
+type:"Pulse",
+about:"Black gram is a short-duration pulse crop requiring warm weather and moderate moisture.",
+diseases:[
+{
+name:"Yellow Mosaic",
+symptoms:"Leaves develop bright yellow and green mosaic patterns and plants become stunted.",
+cause:"A viral disease mainly spread by whiteflies.",
+prevention:"Use resistant varieties, healthy seed and control whitefly populations.",
+action:"Remove infected plants early and control whiteflies in the crop."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White fungal growth covers leaf surfaces.",
+cause:"Caused by powdery mildew fungi favored by dry weather with humid nights.",
+prevention:"Maintain proper spacing and avoid excessive nitrogen.",
+action:"Remove heavily infected leaves and improve air circulation."
+}
+]
+},
+
+{
+name:"Brinjal",
+icon:"🍆",
+type:"Vegetable",
+about:"Brinjal is a warm-season vegetable crop that performs well in fertile soil.",
+diseases:[
+{
+name:"Little Leaf",
+symptoms:"Leaves become very small, pale and crowded near shoot tips.",
+cause:"A phytoplasma disease commonly transmitted by leafhoppers.",
+prevention:"Use healthy seedlings and control leafhopper vectors.",
+action:"Remove affected plants and control leafhoppers around the crop."
+},
+{
+name:"Phomopsis Fruit Rot",
+symptoms:"Brown circular spots develop on fruits and may expand into rotting areas.",
+cause:"Caused by Phomopsis fungal infection, often favored by humid conditions.",
+prevention:"Use healthy seed, maintain sanitation and avoid prolonged fruit wetness.",
+action:"Remove infected fruits immediately and destroy diseased plant debris."
+}
+]
+},
+
+{
+name:"Cabbage",
+icon:"🥬",
+type:"Vegetable",
+about:"Cabbage is a cool-season vegetable requiring fertile soil and consistent moisture.",
+diseases:[
+{
+name:"Black Rot",
+symptoms:"Yellow V-shaped lesions develop from leaf margins and veins may turn dark.",
+cause:"Caused by the bacterium Xanthomonas campestris.",
+prevention:"Use disease-free seed, crop rotation and avoid working in wet fields.",
+action:"Remove infected leaves and plants and avoid spreading contaminated water."
+},
+{
+name:"Downy Mildew",
+symptoms:"Yellow patches appear on leaves with grey fungal growth underneath.",
+cause:"Caused by a downy mildew pathogen favored by cool, wet conditions.",
+prevention:"Improve air circulation and avoid excessive irrigation.",
+action:"Remove badly infected leaves and water the soil rather than the foliage."
+}
+]
+},
+
+{
+name:"Carrot",
+icon:"🥕",
+type:"Root Vegetable",
+about:"Carrot develops best in loose, stone-free soil that allows roots to expand freely.",
+diseases:[
+{
+name:"Alternaria Leaf Blight",
+symptoms:"Dark brown spots develop on carrot leaves and foliage may dry prematurely.",
+cause:"Caused by Alternaria fungi that survive on infected crop debris.",
+prevention:"Use healthy seed, rotate crops and remove infected residues.",
+action:"Remove infected foliage and maintain clean fields."
+},
+{
+name:"Root Rot",
+symptoms:"Roots become discolored, soft, cracked or rotten.",
+cause:"Several soil-borne fungi can cause root rot, especially in waterlogged soil.",
+prevention:"Provide good drainage and avoid excessive irrigation.",
+action:"Improve drainage and remove badly rotted roots from the field."
+}
+]
+},
+
+{
+name:"Chickpea",
+icon:"🫘",
+type:"Pulse",
+about:"Chickpea is an important winter pulse crop that performs well under moderate moisture.",
+diseases:[
+{
+name:"Fusarium Wilt",
+symptoms:"Plants become yellow, wilt and may die in patches.",
+cause:"Caused by Fusarium fungi that survive in soil.",
+prevention:"Use resistant varieties, treated seed and crop rotation.",
+action:"Remove severely affected plants and avoid moving infected soil."
+},
+{
+name:"Ascochyta Blight",
+symptoms:"Circular dark lesions appear on leaves, stems and pods.",
+cause:"Caused by Ascochyta fungi, often spread through infected seed and crop debris.",
+prevention:"Use disease-free seed and rotate with non-host crops.",
+action:"Remove infected residues and avoid saving seed from diseased fields."
+}
+]
+},
+
+{
+name:"Chilli",
+icon:"🌶️",
+type:"Vegetable / Spice",
+about:"Chilli requires warm conditions, good sunlight and well-drained soil.",
+diseases:[
+{
+name:"Leaf Curl",
+symptoms:"Leaves curl upward, become distorted and plants remain stunted.",
+cause:"Usually caused by a virus transmitted mainly by whiteflies.",
+prevention:"Use healthy seedlings and control whitefly populations.",
+action:"Remove severely infected plants and control whiteflies early."
+},
+{
+name:"Anthracnose",
+symptoms:"Dark sunken spots develop on ripe or ripening fruits.",
+cause:"Caused by Colletotrichum fungi and spread through infected seed and plant debris.",
+prevention:"Use healthy seed, crop rotation and field sanitation.",
+action:"Remove infected fruits and avoid leaving diseased fruit in the field."
+}
+]
+},
+
+{
+name:"Coconut",
+icon:"🥥",
+type:"Plantation Crop",
+about:"Coconut is a tropical plantation crop requiring warmth, moisture and good drainage.",
+diseases:[
+{
+name:"Bud Rot",
+symptoms:"Young central leaves turn brown, wilt and collapse.",
+cause:"Usually caused by Phytophthora pathogens favored by wet conditions.",
+prevention:"Ensure good drainage and avoid prolonged waterlogging around palms.",
+action:"Remove rotten tissue, improve drainage and protect the growing point."
+},
+{
+name:"Root Wilt",
+symptoms:"Leaves become yellow, droop and the palm gradually loses vigor.",
+cause:"Associated with a phytoplasma-like disease complex and environmental stress.",
+prevention:"Maintain balanced nutrition, proper drainage and healthy planting material.",
+action:"Improve palm nutrition and remove severely declining palms when necessary."
+}
+]
+},
+
+{
+name:"Coffee",
+icon:"☕",
+type:"Plantation Crop",
+about:"Coffee prefers warm humid conditions, fertile acidic soil and protection from harsh sunlight.",
+diseases:[
+{
+name:"Coffee Leaf Rust",
+symptoms:"Orange-yellow powdery spots appear mainly on the underside of leaves.",
+cause:"Caused by the fungus Hemileia vastatrix.",
+prevention:"Maintain suitable shade, use resistant varieties and avoid excessive humidity.",
+action:"Remove heavily infected leaves and maintain good plantation airflow."
+},
+{
+name:"Coffee Berry Disease",
+symptoms:"Dark sunken lesions develop on developing coffee berries.",
+cause:"Caused by Colletotrichum fungi, especially under cool wet conditions.",
+prevention:"Maintain plantation sanitation and remove infected berries.",
+action:"Collect and destroy infected berries and prune dense branches."
+}
+]
+},
+
+{
+name:"Cotton",
+icon:"🌿",
+type:"Fiber Crop",
+about:"Cotton is a warm-season fiber crop requiring good sunlight and fertile soil.",
+diseases:[
+{
+name:"Bacterial Blight",
+symptoms:"Water-soaked angular spots develop on leaves and may spread to stems and bolls.",
+cause:"Caused by Xanthomonas bacteria, often carried on infected seed and crop debris.",
+prevention:"Use treated certified seed and destroy infected crop residues.",
+action:"Remove heavily infected plant material and avoid spreading contaminated water."
+},
+{
+name:"Fusarium Wilt",
+symptoms:"Lower leaves yellow, wilt and plants may eventually die.",
+cause:"Caused by Fusarium fungi surviving in soil.",
+prevention:"Use resistant varieties and practice crop rotation.",
+action:"Remove severely wilted plants and avoid transferring infected soil."
+}
+]
+},
+
+{
+name:"Cucumber",
+icon:"🥒",
+type:"Vegetable",
+about:"Cucumber grows rapidly in warm conditions with adequate moisture and good drainage.",
+diseases:[
+{
+name:"Downy Mildew",
+symptoms:"Yellow angular patches appear on leaves and foliage may dry quickly.",
+cause:"Caused by a downy mildew pathogen favored by humid conditions.",
+prevention:"Improve airflow and avoid wetting leaves during irrigation.",
+action:"Remove badly infected leaves and keep foliage dry where possible."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White powder-like fungal growth covers leaves.",
+cause:"Caused by powdery mildew fungi that spread under favorable humidity.",
+prevention:"Use resistant varieties and provide adequate plant spacing.",
+action:"Remove heavily infected leaves and improve ventilation."
+}
+]
+},
+
+{
+name:"Ginger",
+icon:"🌿",
+type:"Spice",
+about:"Ginger is a tropical rhizome crop requiring warm humid weather and loose soil.",
+diseases:[
+{
+name:"Soft Rot",
+symptoms:"Rhizomes become soft, watery, discolored and rotten.",
+cause:"Caused by soil-borne pathogens, especially under poorly drained conditions.",
+prevention:"Use healthy seed rhizomes and ensure good drainage.",
+action:"Remove rotten clumps and prevent waterlogging."
+},
+{
+name:"Bacterial Wilt",
+symptoms:"Leaves wilt suddenly, often while remaining green at first.",
+cause:"Caused by Ralstonia bacteria that survive in contaminated soil and planting material.",
+prevention:"Use disease-free rhizomes and avoid contaminated fields.",
+action:"Remove infected plants with surrounding soil and prevent movement of contaminated water."
+}
+]
+},
+
+{
+name:"Green Gram",
+icon:"🫘",
+type:"Pulse",
+about:"Green gram is a short-duration pulse crop suited to warm climates.",
+diseases:[
+{
+name:"Yellow Mosaic",
+symptoms:"Yellow and green mosaic patches develop across leaves.",
+cause:"A viral disease mainly transmitted by whiteflies.",
+prevention:"Use resistant varieties and control whiteflies.",
+action:"Remove infected plants and control whiteflies at an early stage."
+},
+{
+name:"Cercospora Leaf Spot",
+symptoms:"Small brown circular spots develop on leaves.",
+cause:"Caused by Cercospora fungi favored by warm humid conditions.",
+prevention:"Use healthy seed, crop rotation and field sanitation.",
+action:"Remove infected leaves and avoid excessive leaf wetness."
+}
+]
+},
+
+{
+name:"Groundnut",
+icon:"🥜",
+type:"Oilseed",
+about:"Groundnut grows best in loose sandy soil that allows pods to develop underground.",
+diseases:[
+{
+name:"Tikka Leaf Spot",
+symptoms:"Dark brown spots develop on groundnut leaflets and leaves may fall early.",
+cause:"Caused by Cercospora fungi.",
+prevention:"Use healthy seed, crop rotation and good field sanitation.",
+action:"Remove infected debris and monitor leaves regularly."
+},
+{
+name:"Rust",
+symptoms:"Small reddish-brown pustules develop mainly on leaf undersides.",
+cause:"Caused by the rust fungus Puccinia arachidis.",
+prevention:"Use resistant varieties and avoid prolonged leaf wetness.",
+action:"Monitor fields regularly and remove severely infected foliage."
+}
+]
+},
+
+{
+name:"Guava",
+icon:"🍐",
+type:"Fruit",
+about:"Guava is a hardy tropical fruit crop capable of growing under a wide range of conditions.",
+diseases:[
+{
+name:"Wilt",
+symptoms:"Leaves yellow, wilt and branches gradually dry.",
+cause:"A complex of soil-borne pathogens and stress can cause guava wilt.",
+prevention:"Use healthy planting material and maintain good drainage.",
+action:"Remove severely affected branches and improve orchard sanitation."
+},
+{
+name:"Anthracnose",
+symptoms:"Dark sunken spots develop on fruits and leaves.",
+cause:"Caused by Colletotrichum fungi, favored by warm humid weather.",
+prevention:"Remove infected fruits and maintain good orchard sanitation.",
+action:"Collect diseased fruits and prune dense growth to improve airflow."
+}
+]
+},
+
+{
+name:"Lentil",
+icon:"🫘",
+type:"Pulse",
+about:"Lentil is a cool-season pulse crop requiring moderate moisture and well-drained soil.",
+diseases:[
+{
+name:"Fusarium Wilt",
+symptoms:"Plants become yellow and wilt prematurely.",
+cause:"Caused by Fusarium fungi surviving in soil.",
+prevention:"Use resistant varieties, healthy seed and crop rotation.",
+action:"Remove infected plants and avoid moving contaminated soil."
+},
+{
+name:"Rust",
+symptoms:"Reddish-brown pustules develop on leaves and stems.",
+cause:"Caused by rust fungi that spread through wind-borne spores.",
+prevention:"Use healthy seed and resistant varieties where available.",
+action:"Monitor the crop and remove severely infected plant material."
+}
+]
+},
+
+{
+name:"Maize",
+icon:"🌽",
+type:"Cereal",
+about:"Maize requires good sunlight, fertile soil and adequate moisture during flowering.",
+diseases:[
+{
+name:"Turcicum Leaf Blight",
+symptoms:"Long grey-green to brown lesions develop on leaves.",
+cause:"Caused by the fungus Exserohilum turcicum.",
+prevention:"Use resistant hybrids and remove infected crop residues.",
+action:"Remove badly infected residues and monitor lower leaves for early symptoms."
+},
+{
+name:"Downy Mildew",
+symptoms:"Yellow streaks appear on leaves and fungal growth may develop.",
+cause:"Caused by downy mildew pathogens favored by humid conditions.",
+prevention:"Use resistant hybrids and treated seed.",
+action:"Remove severely infected plants and avoid planting susceptible varieties."
+}
+]
+},
+
+{
+name:"Mango",
+icon:"🥭",
+type:"Fruit",
+about:"Mango is a major tropical fruit crop requiring warm weather and good sunlight.",
+diseases:[
+{
+name:"Powdery Mildew",
+symptoms:"White powdery growth develops on flowers, shoots and young fruits.",
+cause:"Caused by the fungus Oidium mangiferae.",
+prevention:"Maintain orchard airflow and avoid excessively humid canopy conditions.",
+action:"Remove badly affected growth and keep the canopy open."
+},
+{
+name:"Anthracnose",
+symptoms:"Dark spots develop on leaves, flowers and fruits.",
+cause:"Caused by Colletotrichum fungi, especially during humid weather.",
+prevention:"Prune dense branches and remove infected plant material.",
+action:"Collect infected fruits and maintain good orchard sanitation."
+}
+]
+},
+
+{
+name:"Mustard",
+icon:"🌼",
+type:"Oilseed",
+about:"Mustard is a cool-season oilseed crop commonly grown during the winter season.",
+diseases:[
+{
+name:"White Rust",
+symptoms:"White blister-like pustules appear on leaves and flowering parts may become distorted.",
+cause:"Caused by the pathogen Albugo candida.",
+prevention:"Use clean seed and resistant varieties where available.",
+action:"Remove infected plant residues and maintain field sanitation."
+},
+{
+name:"Alternaria Blight",
+symptoms:"Dark circular spots develop on leaves, stems and pods.",
+cause:"Caused by Alternaria fungi.",
+prevention:"Use healthy seed, crop rotation and clean field practices.",
+action:"Remove infected residues and monitor lower leaves regularly."
+}
+]
+},
+
+{
+name:"Okra",
+icon:"🌱",
+type:"Vegetable",
+about:"Okra is a warm-season vegetable crop requiring sunlight and moderate moisture.",
+diseases:[
+{
+name:"Yellow Vein Mosaic",
+symptoms:"Leaf veins become yellow and the plant becomes stunted.",
+cause:"A viral disease mainly spread by whiteflies.",
+prevention:"Use resistant varieties and control whitefly populations.",
+action:"Remove infected plants and control whiteflies early."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White powdery patches develop on leaves.",
+cause:"Caused by powdery mildew fungi.",
+prevention:"Maintain plant spacing and improve ventilation.",
+action:"Remove heavily infected leaves and improve airflow."
+}
+]
+},
+
+{
+name:"Onion",
+icon:"🧅",
+type:"Vegetable",
+about:"Onion requires loose, well-drained soil and careful irrigation for bulb development.",
+diseases:[
+{
+name:"Purple Blotch",
+symptoms:"Purple-brown lesions develop on onion leaves and may enlarge rapidly.",
+cause:"Caused by Alternaria porri fungus.",
+prevention:"Avoid excessive leaf wetness and maintain good plant spacing.",
+action:"Remove infected leaves and avoid overhead irrigation."
+},
+{
+name:"Downy Mildew",
+symptoms:"Pale patches develop on leaves followed by grey fungal growth.",
+cause:"Caused by a downy mildew pathogen favored by cool, humid weather.",
+prevention:"Improve air circulation and avoid excess moisture.",
+action:"Remove badly infected leaves and keep the field well ventilated."
+}
+]
+},
+
+{
+name:"Orange",
+icon:"🍊",
+type:"Fruit",
+about:"Orange is a citrus fruit crop requiring warm conditions and well-drained fertile soil.",
+diseases:[
+{
+name:"Citrus Canker",
+symptoms:"Raised corky lesions appear on leaves, twigs and fruits.",
+cause:"Caused by the bacterium Xanthomonas citri.",
+prevention:"Use disease-free nursery plants and sanitize pruning tools.",
+action:"Prune infected branches and destroy severely infected material."
+},
+{
+name:"Citrus Greening",
+symptoms:"Leaves show uneven yellowing and fruits may remain small or poorly colored.",
+cause:"Caused by a bacterium spread mainly by Asian citrus psyllids.",
+prevention:"Use healthy nursery plants and control psyllid vectors.",
+action:"Remove badly infected trees and control psyllids around the orchard."
+}
+]
+},
+
+{
+name:"Papaya",
+icon:"🍈",
+type:"Fruit",
+about:"Papaya grows rapidly in warm climates and requires good drainage.",
+diseases:[
+{
+name:"Papaya Ringspot",
+symptoms:"Mosaic patterns develop on leaves and ring-shaped marks appear on fruits.",
+cause:"Caused by Papaya ringspot virus and spread by aphids.",
+prevention:"Use healthy seedlings, remove infected plants and control aphids.",
+action:"Uproot severely infected plants and control aphids around the crop."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White fungal patches appear on leaves.",
+cause:"Caused by powdery mildew fungi favored by humid conditions.",
+prevention:"Improve ventilation and avoid excessive humidity.",
+action:"Remove infected leaves and maintain good air movement."
+}
+]
+},
+
+{
+name:"Pea",
+icon:"🫛",
+type:"Vegetable / Pulse",
+about:"Pea is a cool-season crop that performs best under mild temperatures.",
+diseases:[
+{
+name:"Powdery Mildew",
+symptoms:"White powdery growth covers leaves and stems.",
+cause:"Caused by powdery mildew fungi.",
+prevention:"Improve airflow and avoid dense planting.",
+action:"Remove infected leaves and maintain proper plant spacing."
+},
+{
+name:"Fusarium Wilt",
+symptoms:"Plants yellow, wilt and dry prematurely.",
+cause:"Caused by Fusarium fungi living in soil.",
+prevention:"Use resistant varieties and rotate crops.",
+action:"Remove affected plants and avoid moving infected soil."
+}
+]
+},
+
+{
+name:"Pigeon Pea",
+icon:"🫘",
+type:"Pulse",
+about:"Pigeon pea is a long-duration pulse crop well adapted to warm conditions.",
+diseases:[
+{
+name:"Fusarium Wilt",
+symptoms:"Leaves wilt and plants may die suddenly.",
+cause:"Caused by Fusarium fungi surviving in soil.",
+prevention:"Use resistant varieties and maintain crop rotation.",
+action:"Remove wilted plants and prevent soil movement between fields."
+},
+{
+name:"Sterility Mosaic",
+symptoms:"Plants become bushy with small pale leaves and produce few or no pods.",
+cause:"A viral disease spread by eriophyid mites.",
+prevention:"Use resistant varieties and control mite vectors.",
+action:"Remove infected plants and manage mite populations."
+}
+]
+},
+
+{
+name:"Pomegranate",
+icon:"🍎",
+type:"Fruit",
+about:"Pomegranate is a drought-tolerant fruit crop that benefits from dry weather during fruit maturity.",
+diseases:[
+{
+name:"Bacterial Blight",
+symptoms:"Dark lesions develop on leaves, stems and fruits.",
+cause:"Caused by Xanthomonas bacteria and favored by wet conditions.",
+prevention:"Use healthy planting material and sanitize pruning tools.",
+action:"Remove infected branches and fruits and destroy them safely."
+},
+{
+name:"Fruit Rot",
+symptoms:"Fruits develop dark patches, soften and begin rotting.",
+cause:"Various fungal pathogens can cause fruit rot under humid conditions.",
+prevention:"Maintain orchard airflow and remove damaged fruits.",
+action:"Collect rotting fruits and improve canopy ventilation."
+}
+]
+},
+
+{
+name:"Potato",
+icon:"🥔",
+type:"Tuber Crop",
+about:"Potato is a cool-season tuber crop requiring loose soil and balanced moisture.",
+diseases:[
+{
+name:"Late Blight",
+symptoms:"Dark water-soaked lesions appear on leaves and stems.",
+cause:"Caused by Phytophthora infestans and favored by cool wet conditions.",
+prevention:"Use healthy seed tubers and avoid prolonged leaf wetness.",
+action:"Remove badly infected foliage and improve field drainage."
+},
+{
+name:"Early Blight",
+symptoms:"Brown target-like spots develop mainly on older leaves.",
+cause:"Caused by Alternaria solani fungus.",
+prevention:"Use healthy seed, crop rotation and remove infected debris.",
+action:"Remove infected leaves and crop residues from the field."
+}
+]
+},
+
+{
+name:"Rice",
+icon:"🌾",
+type:"Cereal",
+about:"Rice is a major food crop requiring warm temperatures and adequate water.",
+diseases:[
+{
+name:"Blast",
+symptoms:"Diamond-shaped grey lesions develop on leaves, nodes and panicles.",
+cause:"Caused by the fungus Magnaporthe oryzae.",
+prevention:"Use resistant varieties and avoid excessive nitrogen fertilizer.",
+action:"Monitor fields closely and maintain balanced fertilizer use."
+},
+{
+name:"Bacterial Leaf Blight",
+symptoms:"Leaf margins turn yellow and dry from the tip downward.",
+cause:"Caused by Xanthomonas oryzae bacteria.",
+prevention:"Use healthy seed, resistant varieties and balanced nitrogen.",
+action:"Avoid excess nitrogen and remove heavily infected crop residues."
+}
+]
+},
+
+{
+name:"Sesame",
+icon:"🌱",
+type:"Oilseed",
+about:"Sesame is a drought-tolerant oilseed crop suited to warm and relatively dry conditions.",
+diseases:[
+{
+name:"Phyllody",
+symptoms:"Flowers become leafy and plants produce little or no seed.",
+cause:"Usually associated with phytoplasma infection transmitted by insect vectors.",
+prevention:"Control insect vectors and remove infected plants.",
+action:"Uproot infected plants early and control vector insects."
+},
+{
+name:"Leaf Spot",
+symptoms:"Brown spots develop on sesame leaves.",
+cause:"Caused by fungal pathogens favored by warm humid conditions.",
+prevention:"Use clean seed and maintain crop sanitation.",
+action:"Remove infected leaves and plant debris."
+}
+]
+},
+
+{
+name:"Soybean",
+icon:"🫘",
+type:"Oilseed / Pulse",
+about:"Soybean is an important oilseed and protein crop requiring warm conditions.",
+diseases:[
+{
+name:"Yellow Mosaic",
+symptoms:"Yellow and green mosaic patterns develop on leaves.",
+cause:"A viral disease mainly transmitted by whiteflies.",
+prevention:"Use resistant varieties and control whitefly populations.",
+action:"Remove infected plants and control whiteflies."
+},
+{
+name:"Frogeye Leaf Spot",
+symptoms:"Circular grey spots with dark borders appear on leaves.",
+cause:"Caused by Cercospora sojina fungus.",
+prevention:"Use resistant varieties, healthy seed and crop rotation.",
+action:"Remove crop residues and monitor plants during humid periods."
+}
+]
+},
+
+{
+name:"Spinach",
+icon:"🥬",
+type:"Leafy Vegetable",
+about:"Spinach is a fast-growing leafy vegetable that prefers cool conditions and fertile soil.",
+diseases:[
+{
+name:"Downy Mildew",
+symptoms:"Yellow patches develop on upper leaf surfaces and grey growth may appear underneath.",
+cause:"Caused by downy mildew pathogens favored by cool wet weather.",
+prevention:"Avoid wet leaves and provide good airflow.",
+action:"Remove infected leaves and reduce leaf wetness."
+},
+{
+name:"Leaf Spot",
+symptoms:"Small brown or black spots appear on leaves.",
+cause:"Various fungal pathogens can cause leaf spot under humid conditions.",
+prevention:"Use healthy seed, proper spacing and field sanitation.",
+action:"Remove infected leaves and avoid overhead irrigation."
+}
+]
+},
+
+{
+name:"Sugarcane",
+icon:"🎋",
+type:"Commercial Crop",
+about:"Sugarcane is a long-duration crop requiring warm conditions, fertile soil and adequate water.",
+diseases:[
+{
+name:"Red Rot",
+symptoms:"Stalks show red internal tissue with white patches and may dry prematurely.",
+cause:"Caused by the fungus Colletotrichum falcatum.",
+prevention:"Use healthy setts and resistant varieties.",
+action:"Remove infected stalks and avoid planting material from diseased fields."
+},
+{
+name:"Smut",
+symptoms:"A long black whip-like structure emerges from the growing point.",
+cause:"Caused by the fungus Sporisorium scitamineum.",
+prevention:"Use disease-free planting material and resistant varieties.",
+action:"Remove smut whips before spores spread and destroy infected clumps."
+}
+]
+},
+
+{
+name:"Sunflower",
+icon:"🌻",
+type:"Oilseed",
+about:"Sunflower is a high-sunlight oilseed crop with good drought tolerance once established.",
+diseases:[
+{
+name:"Downy Mildew",
+symptoms:"Leaves show yellow patches and plants may remain stunted.",
+cause:"Caused by Plasmopara halstedii and favored by wet soil.",
+prevention:"Use resistant varieties and healthy treated seed.",
+action:"Remove severely infected plants and improve drainage."
+},
+{
+name:"Alternaria Blight",
+symptoms:"Dark circular lesions develop on leaves and stems.",
+cause:"Caused by Alternaria fungi.",
+prevention:"Use healthy seed, crop rotation and field sanitation.",
+action:"Remove infected crop debris and monitor leaves regularly."
+}
+]
+},
+
+{
+name:"Tea",
+icon:"🍃",
+type:"Plantation Crop",
+about:"Tea requires humid conditions, acidic soil and regular rainfall for continuous leaf production.",
+diseases:[
+{
+name:"Blister Blight",
+symptoms:"Small translucent spots develop on young leaves and later form blister-like lesions.",
+cause:"Caused by the fungus Exobasidium vexans.",
+prevention:"Maintain plantation ventilation and monitor young shoots.",
+action:"Remove badly infected shoots and maintain proper shade and airflow."
+},
+{
+name:"Red Rust",
+symptoms:"Orange-red patches develop on leaves and young shoots.",
+cause:"Caused by algae-like pathogen Cephaleuros species.",
+prevention:"Maintain balanced nutrition, shade and proper plantation management.",
+action:"Remove severely affected tissue and improve plant vigor."
+}
+]
+},
+
+{
+name:"Tomato",
+icon:"🍅",
+type:"Vegetable",
+about:"Tomato is a popular vegetable crop requiring sunlight, balanced irrigation and fertile soil.",
+diseases:[
+{
+name:"Early Blight",
+symptoms:"Brown concentric spots develop mainly on older leaves.",
+cause:"Caused by Alternaria solani fungus.",
+prevention:"Use healthy seedlings, crop rotation and avoid overhead irrigation.",
+action:"Remove infected leaves and keep foliage as dry as possible."
+},
+{
+name:"Tomato Leaf Curl",
+symptoms:"Leaves curl upward, become smaller and plants remain stunted.",
+cause:"Usually caused by Tomato leaf curl virus spread by whiteflies.",
+prevention:"Use healthy seedlings and control whiteflies.",
+action:"Remove severely infected plants and control whiteflies immediately."
+}
+]
+},
+
+{
+name:"Turmeric",
+icon:"🌿",
+type:"Spice",
+about:"Turmeric is a warm-season rhizome crop requiring fertile soil and good moisture.",
+diseases:[
+{
+name:"Rhizome Rot",
+symptoms:"Rhizomes become soft, discolored and rotten.",
+cause:"Caused by soil-borne pathogens, especially under poor drainage.",
+prevention:"Use healthy rhizomes and provide good drainage.",
+action:"Remove rotten clumps and prevent waterlogging."
+},
+{
+name:"Leaf Spot",
+symptoms:"Brown spots develop on turmeric leaves and may enlarge.",
+cause:"Caused by fungal pathogens favored by humid weather.",
+prevention:"Use healthy planting material and maintain field sanitation.",
+action:"Remove badly infected leaves and keep the field clean."
+}
+]
+},
+
+{
+name:"Watermelon",
+icon:"🍉",
+type:"Fruit",
+about:"Watermelon needs warm weather, full sunlight and well-drained sandy soil.",
+diseases:[
+{
+name:"Fusarium Wilt",
+symptoms:"Vines wilt and leaves gradually yellow.",
+cause:"Caused by Fusarium fungi that survive in soil.",
+prevention:"Use resistant varieties and practice crop rotation.",
+action:"Remove wilted plants and avoid moving contaminated soil."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White powdery growth appears on leaves.",
+cause:"Caused by powdery mildew fungi.",
+prevention:"Improve airflow and avoid excessive humidity.",
+action:"Remove heavily infected leaves and maintain plant spacing."
+}
+]
+},
+
+{
+name:"Wheat",
+icon:"🌾",
+type:"Cereal",
+about:"Wheat is a major winter cereal crop requiring cool conditions during early growth.",
+diseases:[
+{
+name:"Yellow Rust",
+symptoms:"Yellow-orange stripes or rows of pustules appear on leaves.",
+cause:"Caused by Puccinia striiformis f. sp. tritici.",
+prevention:"Use resistant varieties and monitor fields during cool humid weather.",
+action:"Scout fields regularly and remove or manage infected patches early."
+},
+{
+name:"Powdery Mildew",
+symptoms:"White fungal patches appear on leaves and stems.",
+cause:"Caused by powdery mildew fungi favored by cool humid conditions.",
+prevention:"Avoid excessive nitrogen and use resistant varieties.",
+action:"Maintain proper spacing and monitor early symptoms."
+}
+]
+}
+
+];
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let currentIndex = 0;
+let isFlipping = false;
+
+
+/* =========================================================
+   BUILD INDEX
+========================================================= */
+
+function buildIndex(){
+
+    const index = document.getElementById("cropIndex");
+
+    index.innerHTML = "";
+
+    const groups = {};
+
+    crops.forEach((crop,index)=>{
+
+        const letter = crop.name.charAt(0).toUpperCase();
+
+        if(!groups[letter]){
+            groups[letter] = [];
+        }
+
+        groups[letter].push({
+            crop,
+            index
+        });
+
+    });
+
+
+    Object.keys(groups).forEach(letter=>{
+
+        const section = document.createElement("div");
+
+        section.className = "letter-section";
+
+        const title = document.createElement("div");
+
+        title.className = "letter";
+
+        title.textContent = letter;
+
+        section.appendChild(title);
+
+
+        const grid = document.createElement("div");
+
+        grid.className = "crop-grid";
+
+
+        groups[letter].forEach(item=>{
+
+            const cropItem = document.createElement("div");
+
+            cropItem.className = "crop-item";
+
+            cropItem.dataset.index = item.index;
+
+            cropItem.innerHTML = `
+
+                <span class="crop-emoji">
+                    ${item.crop.icon}
+                </span>
+
+                <span class="crop-name">
+                    ${item.crop.name}
+                </span>
+
+                <span class="crop-number">
+                    ${String(item.index + 1).padStart(2,"0")}
+                </span>
+
+            `;
+
+
+            cropItem.addEventListener("click",()=>{
+
+                openCrop(item.index);
+
+            });
+
+
+            grid.appendChild(cropItem);
+
+        });
+
+
+        section.appendChild(grid);
+
+        index.appendChild(section);
+
+    });
+
+}
+
+
+/* =========================================================
+   RENDER PROFILE
+========================================================= */
+
+function renderProfile(index){
+
+    const crop = crops[index];
+
+    const profile = document.getElementById("profile");
+
+    profile.innerHTML = `
+
+        <div class="profile-top">
+
+            <div class="crop-icon-large">
+                ${crop.icon}
+            </div>
+
+            <div>
+
+                <div class="profile-kicker">
+                    CROP DISEASE PROFILE
+                </div>
+
+                <h1 class="profile-name">
+                    ${crop.name}
+                </h1>
+
+                <div class="profile-type">
+                    ${crop.type}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="about">
+
+            <h3>
+                About this Crop
+            </h3>
+
+            <p>
+                ${crop.about}
+            </p>
+
+        </div>
+
+
+        <div class="disease-section">
+
+            <h3>
+                Common Diseases
+            </h3>
+
+            <div class="disease-list">
+
+                ${crop.diseases.map(disease=>`
+
+                    <div class="disease-card">
+
+                        <div class="disease-name">
+                            ${disease.name}
+                        </div>
+
+
+                        <div class="disease-field">
+
+                            <strong>
+                                Symptoms
+                            </strong>
+
+                            <span>
+                                ${disease.symptoms}
+                            </span>
+
+                        </div>
+
+
+                        <div class="disease-field">
+
+                            <strong>
+                                Cause
+                            </strong>
+
+                            <span>
+                                ${disease.cause}
+                            </span>
+
+                        </div>
+
+
+                        <div class="disease-field">
+
+                            <strong>
+                                Prevention
+                            </strong>
+
+                            <span>
+                                ${disease.prevention}
+                            </span>
+
+                        </div>
+
+
+                        <div class="action">
+
+                            <strong>
+                                Field action:
+                            </strong>
+
+                            ${disease.action}
+
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-bottom">
+
+            <div class="page-number">
+                ${String(index + 1).padStart(2,"0")}
+                /
+                ${String(crops.length).padStart(2,"0")}
+            </div>
+
+            <button
+                class="next-btn"
+                onclick="nextCrop()"
+            >
+                NEXT →
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   HIGHLIGHT CURRENT CROP
+========================================================= */
+
+function highlightCrop(){
+
+    document.querySelectorAll(".crop-item").forEach(item=>{
+
+        item.classList.remove("active");
+
+        if(Number(item.dataset.index) === currentIndex){
+
+            item.classList.add("active");
+
+            const indexContainer =
+                document.getElementById("cropIndex");
+
+            const itemTop =
+                item.offsetTop;
+
+            const itemBottom =
+                itemTop + item.offsetHeight;
+
+            const visibleTop =
+                indexContainer.scrollTop;
+
+            const visibleBottom =
+                visibleTop +
+                indexContainer.clientHeight;
+
+
+            if(itemTop < visibleTop){
+
+                indexContainer.scrollTo({
+
+                    top:itemTop - 40,
+
+                    behavior:"smooth"
+
+                });
+
+            }
+
+            else if(itemBottom > visibleBottom){
+
+                indexContainer.scrollTo({
+
+                    top:
+                        itemBottom -
+                        indexContainer.clientHeight +
+                        40,
+
+                    behavior:"smooth"
+
+                });
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+   NEXT CROP + PAGE FLIP
+========================================================= */
+
+function nextCrop(){
+
+    if(isFlipping) return;
+
+    isFlipping = true;
+
+    const flipLayer =
+        document.getElementById("flipLayer");
+
+
+    const nextIndex =
+        (currentIndex + 1) % crops.length;
+
+
+    flipLayer.classList.add("flipping");
+
+
+    setTimeout(()=>{
+
+        currentIndex = nextIndex;
+
+        renderProfile(currentIndex);
+
+        highlightCrop();
+
+    },430);
+
+
+    setTimeout(()=>{
+
+        flipLayer.classList.remove("flipping");
+
+        isFlipping = false;
+
+    },850);
+
+}
+
+
+/* =========================================================
+   OPEN SPECIFIC CROP
+========================================================= */
+
+function openCrop(index){
+
+    if(isFlipping) return;
+
+    if(index === currentIndex){
+
+        highlightCrop();
+
+        return;
+
+    }
+
+    currentIndex = index;
+
+    renderProfile(currentIndex);
+
+    highlightCrop();
+
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+function searchCrop(){
+
+    const input =
+        document.getElementById("searchInput");
+
+    const query =
+        input.value.trim().toLowerCase();
+
+
+    if(!query){
+
+        openCrop(0);
+
+        return;
+
+    }
+
+
+    const found =
+        crops.findIndex(crop=>
+            crop.name.toLowerCase().includes(query)
+        );
+
+
+    if(found !== -1){
+
+        openCrop(found);
+
+        document
+            .querySelector(".book")
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"center"
+            });
+
+    }
+
+    else{
+
+        alert(
+            "Crop not found. Try searching for Apple, Rice, Wheat, Tomato, Mango or another crop."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ENTER KEY SEARCH
+========================================================= */
+
+document
+    .getElementById("searchInput")
+    .addEventListener("keydown",(event)=>{
+
+        if(event.key === "Enter"){
+
+            searchCrop();
+
+        }
+
+    });
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+buildIndex();
+
+renderProfile(0);
+
+highlightCrop();
+
+</script>
+
+</body>
+</html>
